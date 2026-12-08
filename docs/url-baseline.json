@@ -1,0 +1,21 @@
+{
+  "base_commit": "e5a882152b06e1de6cd1b3e3ae2261ee16bda9db",
+  "primary_pages": ["/", "/about", "/about.html", "/blog", "/blog.html"],
+  "articles": {
+    "2026-04-12-Why_Authorization_Fails_Before_Enforcement.md": "/2026/04/12/Why_Authorization_Fails_Before_Enforcement.html",
+    "2026-06-07-Beyond_Authentication_Real-Incident-Impact.md": "/2026/06/07/Beyond_Authentication_Real-Incident-Impact.html",
+    "2026-07-22-A_Security_Control_Is_Not_Real_Until_It_Can_Be_Operated.md": "/2026/07/22/A_Security_Control_Is_Not_Real_Until_It_Can_Be_Operated.html",
+    "2026-08-27-Qilin_Ransomware-in-2026-Tradecraft-RaaS-Evolution-and-Risk-for-Chile.md": "/2026/08/27/Qilin_Ransomware-in-2026-Tradecraft-RaaS-Evolution-and-Risk-for-Chile.html",
+    "2026-09-21-Chile-South-America-Threat-Landscape-2025-2026.md": "/2026/09/21/Chile-South-America-Threat-Landscape-2025-2026.html"
+  },
+  "redirects": {
+    "/2026/05/08/Why_Authorization_Fails_Before_Enforcement-ES.html": "/2026/04/12/Why_Authorization_Fails_Before_Enforcement.html",
+    "/2026/06/07/Mas_Alla_De_La_Autenticación_Donde_Comienza_El_Impacto_Real_De_Un_Incidente.html": "/2026/06/07/Beyond_Authentication_Real-Incident-Impact.html",
+    "/2026/07/22/Un_Control_de_Seguridad_No_Es_Real_Hasta_Que_Pueda_Operarse.html": "/2026/07/22/A_Security_Control_Is_Not_Real_Until_It_Can_Be_Operated.html",
+    "/2026/08/27/Qilin_Ransomware-Evolucion-Tradecraft-y-Riesgo-para-Chile-en-2026.html": "/2026/08/27/Qilin_Ransomware-in-2026-Tradecraft-RaaS-Evolution-and-Risk-for-Chile.html",
+    "/2026/09/21/Chile-Sudamerica-Threat-Landscape-2025-2026.html": "/2026/09/21/Chile-South-America-Threat-Landscape-2025-2026.html",
+    "/research.html": "/blog.html",
+    "/research/": "/blog.html"
+  },
+  "removed": ["/2026/02/27/first-post.html"]
+}

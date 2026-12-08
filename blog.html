@@ -1,0 +1,22 @@
+---
+layout: default
+title: Blog
+description: Technical articles and analysis on security engineering, threat intelligence, and offensive security.
+permalink: /blog.html
+redirect_from:
+  - /research.html
+  - /research/
+---
+<div class="shell page-wrap">
+  <header class="page-heading">
+    <h1>{{ page.title | escape }}</h1>
+    <p class="deck">{{ page.description | escape }}</p>
+  </header>
+  <section aria-labelledby="archive-heading">
+    <div class="section-heading">
+      <h2 id="archive-heading">All articles</h2>
+      <a href="{{ '/feed.xml' | relative_url }}">Atom feed</a>
+    </div>
+    {% include post-list.html posts=site.posts %}
+  </section>
+</div>

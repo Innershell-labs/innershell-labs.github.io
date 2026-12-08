@@ -1,0 +1,13 @@
+<ul class="post-list" role="list">
+  {% for post in include.posts limit: include.limit %}
+    <li>
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%d %b %Y' }}</time>
+      <div class="post-summary">
+        <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+        {% assign excerpt = post.excerpt | strip_html | normalize_whitespace | truncatewords: 28 %}
+        <p>{{ post.description | default: excerpt | escape }}</p>
+        <div class="article-label listing-label">{% include classification.html item=post %}</div>
+      </div>
+    </li>
+  {% endfor %}
+</ul>

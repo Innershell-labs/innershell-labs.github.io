@@ -1,18 +1,23 @@
 ---
-layout: default
 title: "Chile / South America Threat Landscape 2025–2026"
-lang: en
+description: "An assessment of ransomware and the market for compromised access in Chile and South America, with a method for weighing public claims and corroborated incidents."
+topic: Threat Intelligence
+publication_type: Threat Assessment
+permalink: /2026/09/21/Chile-South-America-Threat-Landscape-2025-2026.html
+redirect_from:
+  - /2026/09/21/Chile-Sudamerica-Threat-Landscape-2025-2026.html
 ---
 
 ## Executive Summary
 
 <figure class="post-image post-image-wide">
   <img
-    src="{{ '/assets/img/1.png' | relative_url }}"
-    alt="Image 1"
+    src="{{ '/assets/img/posts/chile-south-america-threat-landscape-2025-2026/latin-america-cyberattack-statistics.png' | relative_url }}"
+    alt="Infobae excerpt reporting an average of 3,048 weekly cyberattacks per organization in Latin America in 2025."
+    width="1127" height="641"
     loading="lazy"
   >
-  <figcaption><a href="https://www.infobae.com/tecno/2025/12/11/latinoamerica-fue-la-region-con-mas-ciberataques-en-2025-estos-fueron-los-cinco-paises-mas-afectados/" target="_blank" rel="noopener noreferrer">https://www.infobae.com/tecno/2025/12/11/latinoamerica-fue-la-region-con-mas-ciberataques-en-2025-estos-fueron-los-cinco-paises-mas-afectados/</a></figcaption>
+  <figcaption>Source: <a href="https://www.infobae.com/tecno/2025/12/11/latinoamerica-fue-la-region-con-mas-ciberataques-en-2025-estos-fueron-los-cinco-paises-mas-afectados/">infobae.com</a></figcaption>
 </figure>
 
 Between 2025 and 2026, ransomware in South America did not decline structurally; it changed form. 2025 was marked by disruptions, the shutdown of established brands, and unprecedented fragmentation across the Ransomware-as-a-Service ecosystem. Affiliates, however, did not disappear with those brands. They redistributed, migrated to more stable operations, or launched new leak sites. Qilin was one of the main beneficiaries of that process. In 2026, the market partially reconcentrated around operators capable of providing infrastructure, negotiation, tooling, and reputation, even as the total number of active groups continued to grow. [S01][S02][S03][S04][S05]
@@ -25,20 +30,22 @@ For management, the implication is direct: risk should not be modeled as the “
 
 <figure class="post-image post-image-wide">
   <img
-    src="{{ '/assets/img/2.png' | relative_url }}"
-    alt="Image 2"
+    src="{{ '/assets/img/posts/chile-south-america-threat-landscape-2025-2026/telefonica-forum-claim.png' | relative_url }}"
+    alt="Forum screenshot claiming a Telefonica data leak."
+    width="1536" height="728"
     loading="lazy"
   >
-  <figcaption><a href="https://www.infostealers.com/article/telefonica-breach-infostealer-malware-opens-door-for-social-engineering-tactics/" target="_blank" rel="noopener noreferrer">https://www.infostealers.com/article/telefonica-breach-infostealer-malware-opens-door-for-social-engineering-tactics/</a></figcaption>
+  <figcaption>Source: <a href="https://www.infostealers.com/article/telefonica-breach-infostealer-malware-opens-door-for-social-engineering-tactics/">infostealers.com</a></figcaption>
 </figure>
 
 <figure class="post-image post-image-wide">
   <img
-    src="{{ '/assets/img/3.png' | relative_url }}"
-    alt="Image 3"
+    src="{{ '/assets/img/posts/chile-south-america-threat-landscape-2025-2026/chilean-telecom-investigation-headline.png' | relative_url }}"
+    alt="24 Horas headline on a Chilean police investigation into possible espionage involving telecommunications operators."
+    width="1330" height="676"
     loading="lazy"
   >
-  <figcaption><a href="https://www.24horas.cl/actualidad/nacional/pdi-investiga-posible-espionaje-a-entel-movistar-telmex-hackeo" target="_blank" rel="noopener noreferrer">https://www.24horas.cl/actualidad/nacional/pdi-investiga-posible-espionaje-a-entel-movistar-telmex-hackeo</a></figcaption>
+  <figcaption>Source: <a href="https://www.24horas.cl/actualidad/nacional/pdi-investiga-posible-espionaje-a-entel-movistar-telmex-hackeo">24horas.cl</a></figcaption>
 </figure>
 
 ### Key Facts and Judgments
@@ -82,11 +89,12 @@ Incompatible metrics are also kept separate. Recorded Future reports publicly kn
 
 <figure class="post-image post-image-wide">
   <img
-    src="{{ '/assets/img/4.webp' | relative_url }}"
-    alt="Image 4"
+    src="{{ '/assets/img/posts/chile-south-america-threat-landscape-2025-2026/dragonforce-ransomhub-message.webp' | relative_url }}"
+    alt="Screenshot of a DragonForce message mentioning RansomHub and its affiliates."
+    width="936" height="450"
     loading="lazy"
   >
-  <figcaption><a href="https://thehackernews.com/2025/04/ransomhub-went-dark-april-1-affiliates.html" target="_blank" rel="noopener noreferrer">https://thehackernews.com/2025/04/ransomhub-went-dark-april-1-affiliates.html</a></figcaption>
+  <figcaption>Source: <a href="https://thehackernews.com/2025/04/ransomhub-went-dark-april-1-affiliates.html">thehackernews.com</a></figcaption>
 </figure>
 
 Qilin capitalized on that vacuum. Check Point estimated that it grew from approximately 35 monthly victims in Q1 2025 to nearly 70 in Q2. In Q3, the number of active groups reached 85—the highest observed at that point—and the top ten accounted for only 56% of postings. Qilin averaged approximately 75 victims per month and became the period's leading RaaS hub. [S02][S03]
@@ -115,11 +123,12 @@ Q1 2026 showed the opposite movement. Check Point monitored more than 70 leak si
 
 <figure class="post-image post-image-wide">
   <img
-    src="{{ '/assets/img/5.avif' | relative_url }}"
-    alt="Image 5"
+    src="{{ '/assets/img/posts/chile-south-america-threat-landscape-2025-2026/ransomware-group-counts-chart.avif' | relative_url }}"
+    alt="Bar chart comparing reported counts for five ransomware groups, with Qilin first and The Gentlemen second."
+    width="1142" height="710"
     loading="lazy"
   >
-  <figcaption><a href="https://www.zerofox.com/intelligence/flash-report-qilin-claims-record-number-of-monthly-attacks-for-2026/" target="_blank" rel="noopener noreferrer">https://www.zerofox.com/intelligence/flash-report-qilin-claims-record-number-of-monthly-attacks-for-2026/</a></figcaption>
+  <figcaption>Source: <a href="https://www.zerofox.com/intelligence/flash-report-qilin-claims-record-number-of-monthly-attacks-for-2026/">zerofox.com</a></figcaption>
 </figure>
 
 Q2 2026 introduced an apparent contradiction that actually describes the ecosystem well: volume remained stable at 2,139 postings, while the number of active groups rose to 93. Qilin retained the quarterly lead with 279, while The Gentlemen reached 269 and surpassed it during June. Ransomware is reconcentrating by volume while simultaneously fragmenting by brand count: dominant hubs coexist with a long tail of short-lived groups. [S05]
@@ -145,11 +154,12 @@ ANCI ended 2025 with 3,258 institutions registered on its reporting portal and m
 
 <figure class="post-image post-image-wide">
   <img
-    src="{{ '/assets/img/6.png' | relative_url }}"
-    alt="Image 6"
+    src="{{ '/assets/img/posts/chile-south-america-threat-landscape-2025-2026/chile-official-gazette-oiv-list.png' | relative_url }}"
+    alt="Chilean Official Gazette notice approving the list of operators of vital importance from the second phase of designation."
+    width="1252" height="842"
     loading="lazy"
   >
-  <figcaption><a href="https://www.diariooficial.interior.gob.cl/publicaciones/2026/07/24/44507/01/2842835.pdf" target="_blank" rel="noopener noreferrer">https://www.diariooficial.interior.gob.cl/publicaciones/2026/07/24/44507/01/2842835.pdf</a></figcaption>
+  <figcaption>Source: <a href="https://www.diariooficial.interior.gob.cl/publicaciones/2026/07/24/44507/01/2842835.pdf">Diario Oficial de Chile</a></figcaption>
 </figure>
 
 At an AmCham seminar held in 2026, data attributed to ANCI indicated that 161 of the 410 reports received in 2025 involved incidents with significant impact, and that more than 60% of those serious cases began with stolen passwords or exposed vulnerabilities. The same presentation stated that Qilin may have been behind three of five incidents that cost the State nearly CLP 850 million in recovery during 2025. Because this is an aggregate attribution shared by a third party rather than a set of public incident reports identifying the organizations and artifacts involved, this document treats it as a risk signal, not as a basis for naming three institutions. [S27]
@@ -176,11 +186,12 @@ As of the cutoff date, ransomware.live/ransomwatch maintains dozens of historica
 
 <figure class="post-image post-image-wide">
   <img
-    src="{{ '/assets/img/7.png' | relative_url }}"
-    alt="Image 7"
+    src="{{ '/assets/img/posts/chile-south-america-threat-landscape-2025-2026/chile-recent-ransomware-listings.png' | relative_url }}"
+    alt="SOCRadar tracker table of recent ransomware listings for Chile, including claimed organizations and groups."
+    width="1501" height="727"
     loading="lazy"
   >
-  <figcaption><a href="https://socradar.io/free-tools/ransomware-intelligence/countries/chile" target="_blank" rel="noopener noreferrer">https://socradar.io/free-tools/ransomware-intelligence/countries/chile</a></figcaption>
+  <figcaption>Source: <a href="https://socradar.io/free-tools/ransomware-intelligence/countries/chile">socradar.io</a></figcaption>
 </figure>
 
 ## 6. Tanner: When a Claim Stops Being Just a Claim
@@ -189,11 +200,12 @@ Tanner is a particularly useful case for explaining why a binary “confirmed/un
 
 <figure class="post-image post-image-wide">
   <img
-    src="{{ '/assets/img/8.png' | relative_url }}"
-    alt="Image 8"
+    src="{{ '/assets/img/posts/chile-south-america-threat-landscape-2025-2026/tanner-tracker-entry.png' | relative_url }}"
+    alt="Ransomware tracker screenshot showing the Tanner listing attributed to Qilin."
+    width="1331" height="782"
     loading="lazy"
   >
-  <figcaption><a href="https://www.ransomware.live/id/VGFubmVyQHFpbGlu" target="_blank" rel="noopener noreferrer">https://www.ransomware.live/id/VGFubmVyQHFpbGlu</a></figcaption>
+  <figcaption>Source: <a href="https://www.ransomware.live/id/VGFubmVyQHFpbGlu">Ransomware.live</a></figcaption>
 </figure>
 
 On September 17, Interferencia published an investigation based on internal files leaked by Qilin to which the outlet had gained access. The report describes collection files, title searches, corporate records, certificates of title and encumbrances, internal legal documentation, and folders tied to specific clients and transactions. The outlet did more than repeat the leak-site claim: it inspected the material, described documents, and checked portions of their content against public records and court filings. [S17]
@@ -205,11 +217,12 @@ That changes the analytical status. Following that publication, the existence of
 
 <figure class="post-image post-image-wide">
   <img
-    src="{{ '/assets/img/9.png' | relative_url }}"
-    alt="Image 9"
+    src="{{ '/assets/img/posts/chile-south-america-threat-landscape-2025-2026/tanner-investigation-headline.png' | relative_url }}"
+    alt="Interferencia investigation headline and screenshot of the Tanner leak-site listing."
+    width="1067" height="817"
     loading="lazy"
   >
-  <figcaption><a href="https://interferencia.cl/articulos/hackeo-tanner-expone-gestiones-vinculadas-antonio-jalaff-factop-francisco-frei-y-corpgroup" target="_blank" rel="noopener noreferrer">https://interferencia.cl/articulos/hackeo-tanner-expone-gestiones-vinculadas-antonio-jalaff-factop-francisco-frei-y-corpgroup</a></figcaption>
+  <figcaption>Source: <a href="https://interferencia.cl/articulos/hackeo-tanner-expone-gestiones-vinculadas-antonio-jalaff-factop-francisco-frei-y-corpgroup">interferencia.cl</a></figcaption>
 </figure>
 
 From a management perspective, the impact is not limited to “stolen files.” A financial institution holds legal, credit, asset, and relationship data that can enable fraud, social engineering, secondary extortion, and targeted campaigns against clients or third parties. Publishing internal documents turns a technical incident into reputational, privacy, regulatory, and business risk. Exfiltrated data takes on a second life once it leaves the perimeter: it can be searched, resold, correlated, and reused by other actors.
@@ -226,11 +239,12 @@ The most useful detail is not the firewall brand. It is the risk class: an expos
 
 <figure class="post-image post-image-wide">
   <img
-    src="{{ '/assets/img/10.png' | relative_url }}"
-    alt="Image 10"
+    src="{{ '/assets/img/posts/chile-south-america-threat-landscape-2025-2026/anci-qilin-incident-alert.png' | relative_url }}"
+    alt="Chile&#x27;s national cybersecurity agency posts an alert about an ongoing incident attributed to Qilin."
+    width="725" height="610"
     loading="lazy"
   >
-  <figcaption><a href="https://x.com/ANCIChile/status/2016609735160496194" target="_blank" rel="noopener noreferrer">https://x.com/ANCIChile/status/2016609735160496194</a></figcaption>
+  <figcaption>Source: <a href="https://x.com/ANCIChile/status/2016609735160496194">ANCI on X</a></figcaption>
 </figure>
 
 ### 7.2 Clínica Maitenes: Confirmed Incident, Separate Attribution
@@ -241,11 +255,12 @@ There are two solid facts here and one relationship that must be handled careful
 
 <figure class="post-image post-image-wide">
   <img
-    src="{{ '/assets/img/11.png' | relative_url }}"
-    alt="Image 11"
+    src="{{ '/assets/img/posts/chile-south-america-threat-landscape-2025-2026/clinica-maitenes-tracker-entry.png' | relative_url }}"
+    alt="Ransomware tracker entry showing the Qilin claim for Clinica Maitenes."
+    width="1115" height="777"
     loading="lazy"
   >
-  <figcaption><a href="https://www.ransomware.live/id/Q2xpbmljYSBNYWl0ZW5lc0BxaWxpbg" target="_blank" rel="noopener noreferrer">https://www.ransomware.live/id/Q2xpbmljYSBNYWl0ZW5lc0BxaWxpbg</a></figcaption>
+  <figcaption>Source: <a href="https://www.ransomware.live/id/Q2xpbmljYSBNYWl0ZW5lc0BxaWxpbg">Ransomware.live</a></figcaption>
 </figure>
 
 ### 7.3 SAAM Towage: Transportation, Contracts, and Operational Sensitivity
@@ -262,11 +277,12 @@ Qilin should not be understood as a homogeneous group that conducts exactly the 
 
 <figure class="post-image post-image-wide">
   <img
-    src="{{ '/assets/img/12.jpg' | relative_url }}"
-    alt="Image 12"
+    src="{{ '/assets/img/posts/chile-south-america-threat-landscape-2025-2026/qilin-network-mark.jpg' | relative_url }}"
+    alt="Qilin Network wordmark on a dark background."
+    width="720" height="720"
     loading="lazy"
   >
-  <figcaption><a href="https://es.vectra.ai/modern-attack/threat-actors/qilin" target="_blank" rel="noopener noreferrer">https://es.vectra.ai/modern-attack/threat-actors/qilin</a></figcaption>
+  <figcaption>Source: <a href="https://es.vectra.ai/modern-attack/threat-actors/qilin">Vectra AI</a></figcaption>
 </figure>
 
 Its regional importance is explained by three factors: scale, its ability to absorb displaced affiliates, and the breadth of impact it can produce. Qilin appears across manufacturing, finance, healthcare, logistics, and technology organizations, and it has sustained activity even when specific components of its ecosystem have been disrupted. In Chile, its recurrence during 2026—Valbifrut, Ducasse, Conectados, Graneles, NOI, SAAM, Maitenes, AGUNSA, Difor, Tanner, and other listings—makes it a standing intelligence requirement, although each case must be validated individually.
@@ -277,11 +293,12 @@ Technically, the defensive value lies in its recurring operational objectives: v
 
 <figure class="post-image post-image-wide">
   <img
-    src="{{ '/assets/img/13.webp' | relative_url }}"
-    alt="Image 13"
+    src="{{ '/assets/img/posts/chile-south-america-threat-landscape-2025-2026/the-gentlemen-mark.webp' | relative_url }}"
+    alt="The Gentlemen ransomware group&#x27;s black-and-white wordmark and illustration."
+    width="570" height="320"
     loading="lazy"
   >
-  <figcaption><a href="https://healthexec.com/topics/health-it/cybersecurity/gentlemen-ransomware-gang-takes-over-hospital-facebook-after-cyberattack" target="_blank" rel="noopener noreferrer">https://healthexec.com/topics/health-it/cybersecurity/gentlemen-ransomware-gang-takes-over-hospital-facebook-after-cyberattack</a></figcaption>
+  <figcaption>Source: <a href="https://healthexec.com/topics/health-it/cybersecurity/gentlemen-ransomware-gang-takes-over-hospital-facebook-after-cyberattack">healthexec.com</a></figcaption>
 </figure>
 
 The Gentlemen went from no postings in August 2025 to 166 victims in Q1 2026 and 269 in Q2. Check Point links its origins to a former Qilin affiliate and an inventory of previously compromised access. An internal leak from the group itself exposed a core of approximately nine operators, several affiliates, and access procedures involving Fortinet/Cisco vulnerabilities, NTLM relay, and OWA/M365. [S04][S05][S25]
@@ -296,11 +313,12 @@ Akira remains one of the highest-volume operations, particularly in manufacturin
 
 <figure class="post-image post-image-wide">
   <img
-    src="{{ '/assets/img/14.jpg' | relative_url }}"
-    alt="Image 14"
+    src="{{ '/assets/img/posts/chile-south-america-threat-landscape-2025-2026/akira-site-screenshot.jpg' | relative_url }}"
+    alt="Screenshot of Akira&#x27;s green-on-black site."
+    width="1210" height="1032"
     loading="lazy"
   >
-  <figcaption><a href="https://www.trellix.com/blogs/research/akira-ransomware/" target="_blank" rel="noopener noreferrer">https://www.trellix.com/blogs/research/akira-ransomware/</a></figcaption>
+  <figcaption>Source: <a href="https://www.trellix.com/blogs/research/akira-ransomware/">trellix.com</a></figcaption>
 </figure>
 
 Akira matters to South America because the model does not require a “regional” campaign. The same combination of VPN access, legacy accounts, virtualization, file servers, and intense pressure from downtime exists in agribusiness, manufacturing, mining, logistics, and services. Chile already had Akira listings in 2025, and its access model remains applicable even if another actor dominates locally in 2026.
@@ -317,11 +335,12 @@ Brazil is the leading South American market in virtually every comparable datase
 
 <figure class="post-image post-image-wide">
   <img
-    src="{{ '/assets/img/15.png' | relative_url }}"
-    alt="Image 15"
+    src="{{ '/assets/img/posts/chile-south-america-threat-landscape-2025-2026/clickfix-campaign-diagram.png' | relative_url }}"
+    alt="Zscaler diagram of a ClickFix campaign delivering remote access malware."
+    width="1292" height="542"
     loading="lazy"
   >
-  <figcaption><a href="https://www.zscaler.com/blogs/security-research/clickfix-campaign-generated-ai-delivers-smartrat" target="_blank" rel="noopener noreferrer">https://www.zscaler.com/blogs/security-research/clickfix-campaign-generated-ai-delivers-smartrat</a></figcaption>
+  <figcaption>Source: <a href="https://www.zscaler.com/blogs/security-research/clickfix-campaign-generated-ai-delivers-smartrat">zscaler.com</a></figcaption>
 </figure>
 
 In September 2026, Google Threat Intelligence Group/Mandiant published its analysis of BREEZE COMET, a financially motivated actor that has compromised Brazilian financial services, retail, and e-commerce organizations since 2024 to manipulate payment systems and banking software. This type of operation is a reminder that “more ransomware” does not automatically mean “more financial risk”: in banking, transactional fraud and account takeover may be more direct threats. [S18]
@@ -336,11 +355,12 @@ Qilin's July 2026 listing of the Argentine Army should be treated as a claim unl
 
 <figure class="post-image post-image-wide">
   <img
-    src="{{ '/assets/img/16.png' | relative_url }}"
-    alt="Image 16"
+    src="{{ '/assets/img/posts/chile-south-america-threat-landscape-2025-2026/argentine-army-qilin-alert.png' | relative_url }}"
+    alt="Dexpose alert reporting that Qilin claimed the Argentine Army as a target."
+    width="977" height="637"
     loading="lazy"
   >
-  <figcaption><a href="https://www.dexpose.io/qilin-ransomware-group-targets-ejercito-argentino/" target="_blank" rel="noopener noreferrer">https://www.dexpose.io/qilin-ransomware-group-targets-ejercito-argentino/</a></figcaption>
+  <figcaption>Source: <a href="https://www.dexpose.io/qilin-ransomware-group-targets-ejercito-argentino/">dexpose.io</a></figcaption>
 </figure>
 
 ### 9.3 Colombia: Ransomware With Confirmed Government Impact
@@ -349,11 +369,12 @@ Colombia recorded 51 postings in 2025 and 33 in H1 2026 across the regional sour
 
 <figure class="post-image post-image-wide">
   <img
-    src="{{ '/assets/img/17.png' | relative_url }}"
-    alt="Image 17"
+    src="{{ '/assets/img/posts/chile-south-america-threat-landscape-2025-2026/colombia-justice-ministry-incident-headline.png' | relative_url }}"
+    alt="Vanguardia headline on the Colombian Ministry of Justice&#x27;s confirmation of a cybersecurity incident affecting digital services."
+    width="1315" height="500"
     loading="lazy"
   >
-  <figcaption><a href="https://www.vanguardia.com/colombia/2026/08/03/atencion-ministerio-de-justicia-confirma-ataque-cibernetico-con-ransomware/" target="_blank" rel="noopener noreferrer">https://www.vanguardia.com/colombia/2026/08/03/atencion-ministerio-de-justicia-confirma-ataque-cibernetico-con-ransomware/</a></figcaption>
+  <figcaption>Source: <a href="https://www.vanguardia.com/colombia/2026/08/03/atencion-ministerio-de-justicia-confirma-ataque-cibernetico-con-ransomware/">vanguardia.com</a></figcaption>
 </figure>
 
 The management significance of this case lies in recovery time: a ransomware incident can become a suspension of deadlines, alternative service channels, administrative contingency, and a need to coordinate with national and international teams. Real impact is measured in the ability to deliver services, not in the number of encrypted endpoints.
@@ -393,11 +414,12 @@ Tanner adds another dimension: internal legal and financial information can be u
 
 <figure class="post-image post-image-wide">
   <img
-    src="{{ '/assets/img/18.png' | relative_url }}"
-    alt="Image 18"
+    src="{{ '/assets/img/posts/chile-south-america-threat-landscape-2025-2026/breeze-comet-brazil-headline.png' | relative_url }}"
+    alt="Google Threat Intelligence Group and Mandiant headline on the financially motivated group BREEZE COMET targeting Brazil."
+    width="1581" height="467"
     loading="lazy"
   >
-  <figcaption><a href="https://cloud.google.com/blog/topics/threat-intelligence/financially-motivated-threat-actor-breeze-comet-targets-brazil" target="_blank" rel="noopener noreferrer">https://cloud.google.com/blog/topics/threat-intelligence/financially-motivated-threat-actor-breeze-comet-targets-brazil</a></figcaption>
+  <figcaption>Source: <a href="https://cloud.google.com/blog/topics/threat-intelligence/financially-motivated-threat-actor-breeze-comet-targets-brazil">Google Threat Intelligence Group</a></figcaption>
 </figure>
 
 ### 10.3 Government: Impact Is Measured in Public Service
@@ -406,11 +428,12 @@ The Colombian Ministry of Justice case and Chile's OIV/PSE incident demonstrate 
 
 <figure class="post-image post-image-wide">
   <img
-    src="{{ '/assets/img/19.png' | relative_url }}"
-    alt="Image 19"
+    src="{{ '/assets/img/posts/chile-south-america-threat-landscape-2025-2026/famoussparrow-latin-america-report.png' | relative_url }}"
+    alt="The Record article excerpt about FamousSparrow targeting Latin American organizations."
+    width="782" height="682"
     loading="lazy"
   >
-  <figcaption><a href="https://therecord.media/china-hackers-latin-america-espionage" target="_blank" rel="noopener noreferrer">https://therecord.media/china-hackers-latin-america-espionage</a></figcaption>
+  <figcaption>Source: <a href="https://therecord.media/china-hackers-latin-america-espionage">therecord.media</a></figcaption>
 </figure>
 
 ### 10.4 Healthcare: Availability and Confidentiality Intersect
@@ -419,11 +442,12 @@ Healthcare ranked among the region's most targeted sectors in 2025 and remains o
 
 <figure class="post-image post-image-wide">
   <img
-    src="{{ '/assets/img/20.png' | relative_url }}"
-    alt="Image 20"
+    src="{{ '/assets/img/posts/chile-south-america-threat-landscape-2025-2026/jadeprox-phishing-chain.png' | relative_url }}"
+    alt="Diagram showing the phishing and malware delivery stages reported for JADEPROX."
+    width="852" height="857"
     loading="lazy"
   >
-  <figcaption><a href="https://thehackernews.com/2026/07/china-nexus-jadeprox-uses-new-triback.html" target="_blank" rel="noopener noreferrer">https://thehackernews.com/2026/07/china-nexus-jadeprox-uses-new-triback.html</a></figcaption>
+  <figcaption>Source: <a href="https://thehackernews.com/2026/07/china-nexus-jadeprox-uses-new-triback.html">thehackernews.com</a></figcaption>
 </figure>
 
 ## 11. Before Ransomware: The Access Economy
@@ -447,11 +471,12 @@ The leading actors of 2025–2026 converge on a limited set of access classes: v
 
 <figure class="post-image post-image-wide">
   <img
-    src="{{ '/assets/img/21.webp' | relative_url }}"
-    alt="Image 21"
+    src="{{ '/assets/img/posts/chile-south-america-threat-landscape-2025-2026/initial-access-broker-model.webp' | relative_url }}"
+    alt="Diagram of how initial access brokers sell compromised access to other actors."
+    width="1000" height="700"
     loading="lazy"
   >
-  <figcaption><a href="https://cyberhoot.com/es/cybrary/initial-access-broker-iab/" target="_blank" rel="noopener noreferrer">https://cyberhoot.com/es/cybrary/initial-access-broker-iab/</a></figcaption>
+  <figcaption>Source: <a href="https://cyberhoot.com/es/cybrary/initial-access-broker-iab/">cyberhoot.com</a></figcaption>
 </figure>
 
 Brazil offers a useful indicator of change in social engineering. CTIR.Gov warned about ClickFix targeting .gov.br domains and campaigns combining phishing, vulnerability exploitation, identity compromise, and exfiltration. ESET observed that ClickFix detections more than doubled between H2 2025 and H1 2026, while quishing reached record levels in its telemetry. [S19][S20][S23]
@@ -476,11 +501,12 @@ This changes an operational rule for the SOC: a coordinated loss of agent heartb
 
 <figure class="post-image post-image-wide">
   <img
-    src="{{ '/assets/img/22.jpg' | relative_url }}"
-    alt="Image 22"
+    src="{{ '/assets/img/posts/chile-south-america-threat-landscape-2025-2026/qilin-edr-impairment-chain.jpg' | relative_url }}"
+    alt="Cisco Talos diagram of a Qilin-related infection chain that ends with impairment of endpoint defenses."
+    width="1000" height="590"
     loading="lazy"
   >
-  <figcaption><a href="https://blog.talosintelligence.com/qilin-edr-killer/" target="_blank" rel="noopener noreferrer">https://blog.talosintelligence.com/qilin-edr-killer/</a></figcaption>
+  <figcaption>Source: <a href="https://blog.talosintelligence.com/qilin-edr-killer/">Cisco Talos</a></figcaption>
 </figure>
 
 ### 12.5 Exfiltration First: Impact Can Exist Without Encryption
@@ -549,11 +575,12 @@ For organizations subject to Law 21.663, an incident is no longer only an intern
 
 <figure class="post-image post-image-wide">
   <img
-    src="{{ '/assets/img/23.png' | relative_url }}"
-    alt="Image 23"
+    src="{{ '/assets/img/shared/operable-security-control.webp' | relative_url }}"
+    alt="Diagram contrasting visible security tools and policies with the people, processes, and evidence needed to operate them."
+    width="1491" height="1055"
     loading="lazy"
   >
-  <figcaption><a href="https://innershell-labs.github.io/2026/07/22/A_Security_Control_Is_Not_Real_Until_It_Can_Be_Operated.html" target="_blank" rel="noopener noreferrer">https://innershell-labs.github.io/2026/07/22/A_Security_Control_Is_Not_Real_Until_It_Can_Be_Operated.html</a></figcaption>
+  <figcaption>Source: <a href="https://innershell-labs.github.io/2026/07/22/A_Security_Control_Is_Not_Real_Until_It_Can_Be_Operated.html">InnerShell Labs</a></figcaption>
 </figure>
 
 > **EXECUTIVE METRIC**  
@@ -583,11 +610,12 @@ There is insufficient evidence to forecast a single campaign “against Chile”
 
 <figure class="post-image post-image-wide">
   <img
-    src="{{ '/assets/img/24.jpg' | relative_url }}"
-    alt="Image 24"
+    src="{{ '/assets/img/posts/chile-south-america-threat-landscape-2025-2026/gartner-threat-priority-matrix.jpg' | relative_url }}"
+    alt="Gartner matrix comparing cyber threats by threat-actor signal and potential advantage."
+    width="1576" height="826"
     loading="lazy"
   >
-  <figcaption><a href="https://www.gartner.com/en/newsroom/press-releases/2026-06-02-gartner-identifies-four-critical-threats-requiring-urgent-improvements-from-cybersecurity-leaders" target="_blank" rel="noopener noreferrer">https://www.gartner.com/en/newsroom/press-releases/2026-06-02-gartner-identifies-four-critical-threats-requiring-urgent-improvements-from-cybersecurity-leaders</a></figcaption>
+  <figcaption>Source: <a href="https://www.gartner.com/en/newsroom/press-releases/2026-06-02-gartner-identifies-four-critical-threats-requiring-urgent-improvements-from-cybersecurity-leaders">gartner.com</a></figcaption>
 </figure>
 
 ## 18. Intelligence Gaps: What We Still Do Not Know

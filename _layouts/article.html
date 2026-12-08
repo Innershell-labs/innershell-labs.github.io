@@ -1,0 +1,40 @@
+---
+layout: default
+---
+<article class="shell article-wrap">
+  <header class="article-heading">
+    <div class="article-label">
+      {% include classification.html item=page %}
+    </div>
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.description %}<p class="deck">{{ page.description | escape }}</p>{% endif %}
+    <div class="article-byline">
+      <a href="{{ '/about.html' | relative_url }}">{{ page.author.name | default: site.author.name | escape }}</a>
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%-d %B %Y' }}</time>
+      {% if page.last_modified_at %}
+        <span>Updated <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: '%-d %B %Y' }}</time></span>
+      {% endif %}
+    </div>
+  </header>
+  <div class="reading-width">
+    {% include article-toc.html html=content %}
+    <div class="prose article-body">
+      {% assign table_start = '<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table' %}
+      {{ content | replace: '<table', table_start | replace: '</table>', '</table></div>' | replace: '<pre>', '<pre tabindex="0">' | replace: '<pre class=', '<pre tabindex="0" class=' }}
+    </div>
+    {% if page.artifact_url %}
+      <p class="article-artifact"><a href="{{ page.artifact_url | relative_url }}">Associated project or artifact</a></p>
+    {% endif %}
+    {% assign related = site.posts | where: 'topic', page.topic | where_exp: 'post', 'post.url != page.url' %}
+    {% if related.size > 0 and page.topic %}
+      <section class="related" aria-labelledby="related-heading">
+        <h2 id="related-heading">Related articles</h2>
+        <ul>
+          {% for post in related limit: 3 %}
+            <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+  </div>
+</article>

@@ -1,0 +1,17 @@
+---
+layout: default
+description: Cybersecurity analysis, technical research, and commentary by Diego Concha.
+---
+<div class="shell page-wrap home">
+  <header class="page-heading home-heading">
+    <h1>{{ site.title | escape }}</h1>
+    <p class="deck">An independent cybersecurity publication by <a href="{{ '/about.html' | relative_url }}">Diego Concha</a>, covering security engineering, adversarial threats, and how security failures affect organizations.</p>
+  </header>
+  <section aria-labelledby="latest-heading">
+    <div class="section-heading">
+      <h2 id="latest-heading">Latest articles</h2>
+      <a href="{{ '/blog.html' | relative_url }}">Browse the blog</a>
+    </div>
+    {% include post-list.html posts=site.posts limit=4 %}
+  </section>
+</div>

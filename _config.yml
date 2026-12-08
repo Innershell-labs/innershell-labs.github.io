@@ -1,5 +1,46 @@
-title: Innershell Labs
-description: Deep security reviews, systems analysis, and adversarial thinking on complex infrastructures.
-author: Diego Concha
-logo: /assets/img/logo.svg
-footer_logo: /assets/img/logo.svg
+title: InnerShell Labs
+description: Cybersecurity analysis, technical research, and commentary by Diego Concha.
+url: https://innershell-labs.github.io
+baseurl: ""
+lang: en
+timezone: UTC
+permalink: /:year/:month/:day/:title.html
+brand_logo: /assets/img/brand/innershell-logo.svg
+author:
+  name: Diego Concha
+  url: https://innershell-labs.github.io/about.html
+github_profile: https://github.com/innershell-labs
+linkedin_profile: https://www.linkedin.com/in/diego-concha/
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-feed
+  - jekyll-redirect-from
+
+redirect_from:
+  json: false
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      image:
+        path: /assets/img/brand/social-preview.png
+        width: 1200
+        height: 630
+        alt: InnerShell Labs
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: article
+      lang: en
+
+exclude:
+  - README.md
+  - docs
+  - scripts
+  - Gemfile
+  - Gemfile.lock
+  - vendor

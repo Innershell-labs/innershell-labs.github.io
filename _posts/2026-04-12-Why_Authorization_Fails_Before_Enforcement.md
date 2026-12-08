@@ -1,10 +1,12 @@
 ---
-layout: default
 title: "Why Authorization Fails Before Enforcement"
-lang: en
+description: "How stale identities, inconsistent state, and implicit trust can undermine authorization before an access check runs."
+topic: Application Security
+publication_type: Technical Analysis
+permalink: /2026/04/12/Why_Authorization_Fails_Before_Enforcement.html
+redirect_from:
+  - /2026/05/08/Why_Authorization_Fails_Before_Enforcement-ES.html
 ---
-
-# Why Authorization Fails Before Enforcement
 
 ## Introduction
 

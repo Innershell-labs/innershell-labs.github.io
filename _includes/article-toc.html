@@ -1,0 +1,26 @@
+{% comment %}Use IDs from Kramdown's rendered H2s so navigation follows the article itself.{% endcomment %}
+{% assign sections = include.html | split: '</h2>' %}
+{% assign toc_count = 0 %}
+{% capture toc_items %}
+  {% for section in sections %}
+    {% if section contains '<h2 ' %}
+      {% assign heading = section | split: '<h2 ' | last %}
+      {% assign attributes = heading | split: '>' | first %}
+      {% if attributes contains 'id="' %}
+        {% assign anchor = attributes | split: 'id="' | last | split: '"' | first %}
+        {% assign label = heading | remove_first: attributes | remove_first: '>' | strip_html | strip %}
+        <li><a href="#{{ anchor | uri_escape }}">{{ label }}</a></li>
+        {% assign toc_count = toc_count | plus: 1 %}
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+{% endcapture %}
+{% assign words = include.html | strip_html | number_of_words %}
+{% if toc_count >= 4 and words >= 900 %}
+  <nav class="article-toc" aria-label="On this page">
+    <details>
+      <summary>On this page</summary>
+      <ul>{{ toc_items }}</ul>
+    </details>
+  </nav>
+{% endif %}

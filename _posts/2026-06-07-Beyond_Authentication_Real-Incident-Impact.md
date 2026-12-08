@@ -1,10 +1,12 @@
 ---
-layout: default
 title: "Beyond Authentication: Where Real Incident Impact Begins"
-lang: en
+description: "How delegated authority after login determines the blast radius of an incident, and what security reviews should look for."
+topic: Application Security
+publication_type: Technical Analysis
+permalink: /2026/06/07/Beyond_Authentication_Real-Incident-Impact.html
+redirect_from:
+  - /2026/06/07/Mas_Alla_De_La_Autenticación_Donde_Comienza_El_Impacto_Real_De_Un_Incidente.html
 ---
-
-# Beyond Authentication: Where Real Incident Impact Begins
 
 In offensive security, it is still common to treat authentication as the main security boundary or turning point of an asset or system.
 
@@ -21,8 +23,9 @@ The more important question is often what a valid identity can do once the syste
 That is where authorization becomes the real boundary of impact.
 <figure class="post-image post-image-wide">
   <img
-    src="{{ '/assets/img/authentication-to-authorization-boundary.svg' | relative_url }}"
-    alt="Path from valid identity to incident impact through authority and delegation"
+    src="{{ '/assets/img/posts/beyond-authentication/authentication-to-authorization-boundary.svg' | relative_url }}"
+    alt="A successful sign-in establishes identity, while authorization decisions limit what that identity can reach."
+    width="1400" height="820"
     loading="lazy"
   >
   <figcaption>A valid identity is only the starting point. The real impact depends on how far its authority can propagate.</figcaption>
@@ -99,8 +102,9 @@ Authorization must decide how far that context is allowed to propagate and what 
 
 <figure class="post-image post-image-wide">
   <img
-    src="{{ '/assets/img/authorization-blast-radius-clean.svg' | relative_url }}"
-    alt="Authorization checkpoints across request, service, job, data, and download stages"
+    src="{{ '/assets/img/posts/beyond-authentication/authorization-blast-radius.svg' | relative_url }}"
+    alt="Diagram tracing identity context from the perimeter through internal authorization decisions."
+    width="1400" height="820"
     loading="lazy"
   >
   <figcaption>Authorization should be checked across the full execution path, not only at the first request.</figcaption>
@@ -249,8 +253,9 @@ A system can have a small API surface and a large authorization surface.
 
 <figure class="post-image post-image-wide">
   <img
-    src="{{ '/assets/img/authorization-surface-vs-api-surface.svg' | relative_url }}"
-    alt="Authorization checkpoints across request, service, job, data, and download stages"
+    src="{{ '/assets/img/posts/beyond-authentication/authorization-surface-vs-api-surface.svg' | relative_url }}"
+    alt="A small set of public API endpoints contrasted with authorization decisions across internal services and data."
+    width="1400" height="820"
     loading="lazy"
   >
   <figcaption>large authorization surface examples.</figcaption>
@@ -356,8 +361,9 @@ They are signals of authorization abuse.
 
 <figure class="post-image post-image-wide">
   <img
-    src="{{ '/assets/img/access-control-radius.png' | relative_url }}"
-    alt="Access Control Detection Radius"
+    src="{{ '/assets/img/posts/beyond-authentication/access-control-detection.webp' | relative_url }}"
+    alt="Access control pairs prevention decisions with signals of unusual behavior for detection and response."
+    width="1672" height="941"
     loading="lazy"
   >
   <figcaption>access control as a detection and response problem</figcaption>
@@ -500,8 +506,9 @@ The flow seems reasonable.
 
 <figure class="post-image post-image-wide">
   <img
-    src="{{ '/assets/img/simulated_scenario_saas_architecture.svg' | relative_url }}"
-    alt="Multi-tenant SaaS export flow where context loss can expose another tenant's data"
+    src="{{ '/assets/img/posts/beyond-authentication/saas-export-architecture.svg' | relative_url }}"
+    alt="Multi-tenant SaaS diagram showing SSO, an API gateway, a reporting service, a worker, storage, and signed URLs."
+    width="1600" height="900"
     loading="lazy"
   >
   <figcaption>In asynchronous workflows, the original user context can weaken or disappear while service-level authority continues execution.</figcaption>
