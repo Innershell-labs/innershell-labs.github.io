@@ -1,102 +1,41 @@
-{% assign is_post = false %}
-{% if page.collection == 'posts' or page.layout == 'post' %}
-  {% assign is_post = true %}
-{% endif %}
-<!DOCTYPE html>
-<html lang="{{ page.lang | default: site.lang | default: 'en' }}">
+<!doctype html>
+<html lang="{{ site.lang }}">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#111318">
-  <title>{% if page.title %}{{ page.title | escape }} | {% endif %}{{ site.title | escape }}</title>
-  <meta name="description" content="{{ page.description | default: page.hero_description | default: site.description | escape }}">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Source+Serif+4:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  {% if page.noindex %}<meta name="robots" content="noindex">{% endif %}
+  {% seo %}
+  {% feed_meta %}
+  <link rel="icon" href="{{ site.brand_logo | relative_url }}" type="image/svg+xml">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
 </head>
-<body class="{% if is_post %}is-post{% elsif page.page_kind == 'blog' %}is-blog{% else %}is-page{% endif %}">
+<body>
   <a class="skip-link" href="#main-content">Skip to content</a>
-
   <header class="site-header">
-    <div class="site-shell header-inner">
-      <a class="site-brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title | escape }}">
-        {% if site.logo %}
-          <img class="brand-logo" src="{{ site.logo | relative_url }}" alt="" width="60" height="60">
-        {% endif %}
-        <span class="brand-name">{{ site.title }}</span>
+    <div class="shell masthead">
+      <a class="site-brand" href="{{ '/' | relative_url }}">
+        <img src="{{ site.brand_logo | relative_url }}" alt="" width="42" height="42">
+        <span>{{ site.title | escape }}</span>
       </a>
-      <nav class="site-nav" aria-label="Main navigation">
-        <a href="{{ '/' | relative_url }}" {% if page.url == '/' %}aria-current="page"{% endif %}>Home</a>
-        <a href="{{ '/about' | relative_url }}" {% if page.url contains '/about' %}aria-current="page"{% endif %}>About</a>
-        <a href="{{ '/research' | relative_url }}" {% if page.url contains '/research' %}aria-current="page"{% endif %}>Research</a>
-        <a href="{{ '/blog' | relative_url }}" {% if page.page_kind == 'blog' or is_post %}aria-current="page"{% endif %}>Blog</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="{{ '/blog.html' | relative_url }}"{% if page.url == '/blog.html' %} aria-current="page"{% elsif page.collection == 'posts' %} aria-current="location"{% endif %}>Blog</a>
+        <a href="{{ '/about.html' | relative_url }}"{% if page.url == '/about.html' %} aria-current="page"{% endif %}>About</a>
       </nav>
     </div>
   </header>
-
-  <main id="main-content" class="site-main">
-    {% if is_post %}
-      <section class="article-header-band">
-        <div class="site-shell">
-          <header class="article-header">
-            <h1>{{ page.title }}</h1>
-            <div class="post-meta">
-              {% if page.date %}<time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y-%m-%d' }}</time>{% endif %}
-              {% if page.author or site.author %}<span>{{ page.author | default: site.author }}</span>{% endif %}
-            </div>
-            {% if page.description %}<p class="article-deck">{{ page.description }}</p>{% endif %}
-          </header>
-        </div>
-      </section>
-      <section class="article-body-band">
-        <div class="site-shell">
-          <article class="post-content prose">
-            {% if page.image %}
-              <figure class="post-cover">
-                <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title | escape }}">
-              </figure>
-            {% endif %}
-            {{ content }}
-          </article>
-        </div>
-      </section>
-    {% else %}
-      <section class="page-hero">
-        <div class="site-shell page-hero-inner">
-          <h1>{% if page.url == '/' or page.url == '/index.html' %}{{ site.title }}{% else %}{{ page.title | default: site.title }}{% endif %}</h1>
-          {% if page.url == '/' or page.url == '/index.html' %}
-            {% if site.description %}<p>{{ site.description }}</p>{% endif %}
-          {% elsif page.hero_description %}
-            <p>{{ page.hero_description }}</p>
-          {% endif %}
-        </div>
-      </section>
-      {% if page.page_kind == 'blog' %}
-        {{ content }}
-      {% else %}
-        {% if page.intro %}
-          <section class="page-intro-band">
-            <div class="site-shell"><p>{{ page.intro }}</p></div>
-          </section>
-        {% endif %}
-        <section class="page-body-band">
-          <div class="site-shell"><div class="page-prose prose">{{ content }}</div></div>
-        </section>
-      {% endif %}
-    {% endif %}
+  <main id="main-content" tabindex="-1">
+    {{ content }}
   </main>
-
   <footer class="site-footer">
-    <div class="site-shell footer-inner">
-      <div class="footer-brand">
-        {% assign footer_logo_path = site.footer_logo | default: site.logo %}
-        {% if footer_logo_path %}
-          <img class="footer-logo" src="{{ footer_logo_path | relative_url }}" alt="" width="42" height="42">
-        {% endif %}
-        <span>{{ site.title }}</span>
-      </div>
-      <small>&copy; {{ site.time | date: '%Y' }} {{ site.author | default: site.title }}</small>
+    <div class="shell footer-inner">
+      <small>&copy; {{ site.time | date: '%Y' }} Diego Concha</small>
+      <nav aria-label="Footer">
+        <a href="{{ site.github_profile }}">GitHub</a>
+        <a href="{{ site.linkedin_profile }}">LinkedIn</a>
+        <a href="{{ '/feed.xml' | relative_url }}">Atom feed</a>
+        <a href="{{ '/editorial.html' | relative_url }}">Editorial policy</a>
+      </nav>
     </div>
   </footer>
 </body>

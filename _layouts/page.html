@@ -1,0 +1,12 @@
+---
+layout: default
+---
+<div class="shell page-wrap">
+  <header class="page-heading">
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.description %}<p class="deck">{{ page.description | escape }}</p>{% endif %}
+  </header>
+  <div class="prose reading-width">
+    {{ content }}
+  </div>
+</div>

@@ -1,7 +1,11 @@
 ---
-layout: default
 title: "Qilin Ransomware in 2026: Tradecraft, RaaS Evolution, and Risk for Chile"
-lang: en
+description: "An assessment of Qilin's affiliate model, recurring intrusion patterns, and the implications for defenders in Chile."
+topic: Threat Intelligence
+publication_type: Threat Assessment
+permalink: /2026/08/27/Qilin_Ransomware-in-2026-Tradecraft-RaaS-Evolution-and-Risk-for-Chile.html
+redirect_from:
+  - /2026/08/27/Qilin_Ransomware-Evolucion-Tradecraft-y-Riesgo-para-Chile-en-2026.html
 ---
 
 ## Qilin Is Not Just Ransomware That Encrypts at the End
@@ -12,11 +16,12 @@ Its public lineage begins in 2022 under the name Agenda. Over time, Qilin became
 
 <figure class="post-image post-image-wide">
   <img
-    src="{{ '/assets/img/QILIN_1.png' | relative_url }}"
-    alt="Qilin Ransomware actors"
+    src="{{ '/assets/img/posts/qilin-ransomware-2026/mitre-qilin-actor-table.png' | relative_url }}"
+    alt="MITRE ATT&amp;CK table listing Water Galura and Moonstone Sleet in connection with Qilin."
+    width="1005" height="277"
     loading="lazy"
   >
-  <figcaption>https://attack.mitre.org/software/S1242/</figcaption>
+  <figcaption>Source: <a href="https://attack.mitre.org/software/S1242/">MITRE ATT&amp;CK</a></figcaption>
 </figure>
 
 The central judgment of this research is high confidence: Qilin should be considered one of the most operationally relevant ransomware threats in 2026, not because of a single technique or an exceptional encryptor, but because of the combination of scale, affiliate diversity, exploitation of remote access, credential abuse, progression through Active Directory, degradation of defenses, exfiltration, attacks against backups and virtualization, and multiplatform impact capabilities—the full ecosystem. Trend Micro documents sustained expansion throughout 2024-2025; Check Point kept it among the operations with the highest observable volume during 2026; and Cisco Talos added a particularly relevant element by analyzing an EDR killer used in Qilin attacks with the ability to interfere with more than 300 security-product drivers.
@@ -57,11 +62,12 @@ The Agenda → Qilin continuity carries high technical confidence, although diff
 
 <figure class="post-image post-image-wide">
   <img
-    src="{{ '/assets/img/QILIN_2.png' | relative_url }}"
-    alt="Ransomware-as-a-Service model"
+    src="{{ '/assets/img/posts/qilin-ransomware-2026/ransomware-as-a-service-model.png' | relative_url }}"
+    alt="Diagram showing ransomware development, affiliate distribution, and revenue sharing."
+    width="1240" height="1267"
     loading="lazy"
   >
-  <figcaption>https://www.varonis.com/blog/ransomware-as-a-service</figcaption>
+  <figcaption>Source: <a href="https://www.varonis.com/blog/ransomware-as-a-service">varonis.com</a></figcaption>
 </figure>
 
 ***From that point onward, it is useful to abandon the idea of a single 'Qilin group' executing a homogeneous sequence. A RaaS model decouples the ransomware brand from the actor who gains access and conducts the intrusion. The practical consequence is that two incidents can both end with Qilin and still present different initial access methods, tooling, persistence, exfiltration, and operational timelines.***
@@ -101,11 +107,12 @@ The Synnovis case shows why this distinction matters. NHS England confirmed that
 
 <figure class="post-image post-image-wide">
   <img
-    src="{{ '/assets/img/QILIN_3.png' | relative_url }}"
-    alt="Indicators from the Synnovis/NHS attack"
+    src="{{ '/assets/img/posts/qilin-ransomware-2026/synnovis-impact-infographic.png' | relative_url }}"
+    alt="BlackFog infographic summarizing the financial, data exposure, and patient care impact reported for the Synnovis incident."
+    width="1200" height="1200"
     loading="lazy"
   >
-  <figcaption>https://www.blackfog.com/qilin-ransomware-analysis-impact-and-defense-2025/</figcaption>
+  <figcaption>Source: <a href="https://www.blackfog.com/qilin-ransomware-analysis-impact-and-defense-2025/">blackfog.com</a></figcaption>
 </figure>
 
 > **RISK IMPLICATION**
@@ -120,11 +127,12 @@ This observation changes the way threat hunting should be performed. A binary si
 
 <figure class="post-image post-image-wide">
   <img
-    src="{{ '/assets/img/QILIN_4.png' | relative_url }}"
-    alt="Threat hunting based on behaviors and patterns"
+    src="{{ '/assets/img/posts/qilin-ransomware-2026/behavior-driven-threat-hunting.png' | relative_url }}"
+    alt="Vectra diagram outlining five stages of a behavior-driven threat hunt."
+    width="1720" height="960"
     loading="lazy"
   >
-  <figcaption>https://www.vectra.ai/topics/threat-hunting</figcaption>
+  <figcaption>Source: <a href="https://www.vectra.ai/topics/threat-hunting">Vectra AI</a></figcaption>
 </figure>
 
 ### 4.1 Initial Access: Remote Access and Identity as a Recurring Surface
@@ -133,11 +141,12 @@ The research finds support for several initial-access paths. Group-IB documented
 
 <figure class="post-image post-image-wide">
   <img
-    src="{{ '/assets/img/QILIN_5.png' | relative_url }}"
-    alt="Qilin initial access methods"
+    src="{{ '/assets/img/posts/qilin-ransomware-2026/qilin-initial-access-taxonomy.png' | relative_url }}"
+    alt="Securin diagram grouping reported Qilin entry points by vulnerability exposure, credentials, social engineering, and external access."
+    width="2218" height="1136"
     loading="lazy"
   >
-  <figcaption>https://www.securin.io/articles/threat-actors-intelligence-report-qilin-ransomware</figcaption>
+  <figcaption>Source: <a href="https://www.securin.io/articles/threat-actors-intelligence-report-qilin-ransomware">securin.io</a></figcaption>
 </figure>
 
 In 2026, the remote perimeter appears prominently again. Arctic Wolf observed multiple Qilin intrusions initiated through CVE-2026-0257 against GlobalProtect; Unit 42 independently confirmed active exploitation of that vulnerability. Check Point linked another post-exploitation case to Qilin following exploitation of CVE-2026-50751 in Remote Access/Mobile Access.
@@ -192,11 +201,12 @@ This reinforces another analytical separation: ransomware detection should not b
 
 <figure class="post-image post-image-wide">
   <img
-    src="{{ '/assets/img/QILIN_6.png' | relative_url }}"
-    alt="Encryption algorithms used by threat actors"
+    src="{{ '/assets/img/posts/qilin-ransomware-2026/ransomware-encryption-comparison.png' | relative_url }}"
+    alt="Comparison table of symmetric and asymmetric encryption algorithms across ransomware families."
+    width="1274" height="912"
     loading="lazy"
   >
-  <figcaption>https://www.picussecurity.com/resource/the-most-common-ransomware-ttp-mitre-attck-t1486-data-encrypted-for-impact</figcaption>
+  <figcaption>Source: <a href="https://www.picussecurity.com/resource/the-most-common-ransomware-ttp-mitre-attck-t1486-data-encrypted-for-impact">picussecurity.com</a></figcaption>
 </figure>
 
 ### 4.7 Backups, Veeam, and VMware/ESXi: Attacking the Ability to Recover
@@ -211,11 +221,12 @@ For Chilean sectors with high VMware dependency—industry, healthcare, mining, 
 
 <figure class="post-image post-image-wide">
   <img
-    src="{{ '/assets/img/QILIN_7.jpg' | relative_url }}"
-    alt="Backup preparation against ransomware"
+    src="{{ '/assets/img/posts/qilin-ransomware-2026/ransomware-backup-strategy.jpg' | relative_url }}"
+    alt="Backup strategy graphic calling for multiple copies, automation, encryption, and restore testing."
+    width="900" height="900"
     loading="lazy"
   >
-  <figcaption>https://mytekrescue.com/how-to-prevent-ransomware/</figcaption>
+  <figcaption>Source: <a href="https://mytekrescue.com/how-to-prevent-ransomware/">tekRESCUE</a></figcaption>
 </figure>
 
 ### 4.8 The Encryptor and Cryptography: Important, but Not the Best Defensive Surface
@@ -272,11 +283,12 @@ In parallel, during 2026 multiple Chilean organizations appeared in trackers rep
 
 <figure class="post-image post-image-wide">
   <img
-    src="{{ '/assets/img/QILIN_8.png' | relative_url }}"
-    alt="Latest Qilin victims in Chile"
+    src="{{ '/assets/img/posts/qilin-ransomware-2026/chile-ransomware-tracker.png' | relative_url }}"
+    alt="Ransomware tracker cards for six organizations listed in Chile."
+    width="1807" height="522"
     loading="lazy"
   >
-  <figcaption>https://www.ransomware.live/country/CHL</figcaption>
+  <figcaption>Source: <a href="https://www.ransomware.live/country/CHL">Ransomware.live</a></figcaption>
 </figure>
 
 This distinction is particularly important when communicating intelligence. Labeling every listing as a “confirmed victim” artificially increases certainty, contaminates historical datasets, and can produce incorrect sector-level conclusions. By contrast, preserving states such as Claimed, Reported, and Confirmed allows the assessment to be updated as new evidence appears.
@@ -303,11 +315,12 @@ The incidents involving the Instituto de Salud Pública and the Subsecretaría d
 
 <figure class="post-image post-image-wide">
   <img
-    src="{{ '/assets/img/QILIN_9.png' | relative_url }}"
-    alt="Incident notice by the ISP in Chile"
+    src="{{ '/assets/img/posts/qilin-ransomware-2026/chile-public-health-incident-notice.png' | relative_url }}"
+    alt="Chile&#x27;s public health institute announces the temporary unavailability of several online services."
+    width="672" height="827"
     loading="lazy"
   >
-  <figcaption>https://www.latercera.com/nacional/noticia/instituto-de-salud-publica-sufre-incidente-de-ciberseguridad-en-sus-servidores/</figcaption>
+  <figcaption>Source: <a href="https://www.latercera.com/nacional/noticia/instituto-de-salud-publica-sufre-incidente-de-ciberseguridad-en-sus-servidores/">latercera.com</a></figcaption>
 </figure>
 
 ## 8. Which Chilean Sectors Should Pay the Most Attention?
@@ -343,11 +356,12 @@ It is also reasonable to expect that evolution will occur at least as much in af
 
 <figure class="post-image post-image-wide">
   <img
-    src="{{ '/assets/img/QILIN_10.png' | relative_url }}"
-    alt="Description of a CVE used by Qilin Ransomware operators"
+    src="{{ '/assets/img/posts/qilin-ransomware-2026/globalprotect-advisory-excerpt.png' | relative_url }}"
+    alt="Screenshot of Arctic Wolf&#x27;s advisory discussing a GlobalProtect authentication flaw."
+    width="987" height="292"
     loading="lazy"
   >
-  <figcaption>https://arcticwolf.com/resources/blog/exploitation-of-cve-2026-0257-leads-to-qilin-ransomware/</figcaption>
+  <figcaption>Source: <a href="https://arcticwolf.com/resources/blog/exploitation-of-cve-2026-0257-leads-to-qilin-ransomware/">arcticwolf.com</a></figcaption>
 </figure>
 
 Disruptions of other RaaS programs can also alter Qilin's volume through affiliate migration. Trend has assessed movements after RansomHub, and there are public precedents of actors operating as affiliates before forming new brands. Confidence here is medium: affiliate economics are opaque, and criminal identities overlap, change aliases, or exaggerate relationships.

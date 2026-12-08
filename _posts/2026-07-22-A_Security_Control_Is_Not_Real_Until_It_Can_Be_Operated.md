@@ -1,10 +1,12 @@
 ---
-layout: default
 title: "A Security Control Is Not Real Until It Can Be Operated"
-lang: en
+description: "A framework for evaluating whether a security control can be deployed, observed, tested, recovered, and governed under real operating conditions."
+topic: Security Engineering
+publication_type: Framework
+permalink: /2026/07/22/A_Security_Control_Is_Not_Real_Until_It_Can_Be_Operated.html
+redirect_from:
+  - /2026/07/22/Un_Control_de_Seguridad_No_Es_Real_Hasta_Que_Pueda_Operarse.html
 ---
-
-# A Security Control Is Not Real Until It Can Be Operated
 
 *Why deployment, observability, ownership, recovery and validation determine whether security exists beyond policy and tooling.*
 
@@ -18,8 +20,9 @@ lang: en
 
 <figure class="post-image post-image-wide">
   <img
-    src="{{ '/assets/img/1-visible-control.png' | relative_url }}"
-    alt="Authorization checkpoints across request, service, job, data, and download stages"
+    src="{{ '/assets/img/shared/operable-security-control.webp' | relative_url }}"
+    alt="Diagram contrasting visible security tools and policies with the people, processes, and evidence needed to operate them."
+    width="1491" height="1055"
     loading="lazy"
   >
   <figcaption>A security mechanism becomes a control only when it is supported by ownership, telemetry, validation, recovery and measurable outcomes.</figcaption>
@@ -80,8 +83,9 @@ The same pattern applies to authorization, endpoint protection, cloud guardrails
 
 <figure class="post-image post-image-wide">
   <img
-    src="{{ '/assets/img/2-control-chain.png' | relative_url }}"
-    alt="Authorization checkpoints across request, service, job, data, and download stages"
+    src="{{ '/assets/img/posts/security-control-operability/control-chain.webp' | relative_url }}"
+    alt="Control chain from threat and objective through enforcement, deployment, telemetry, and recovery."
+    width="1491" height="1055"
     loading="lazy"
   >
   <figcaption>Security effectiveness depends on the complete chain—from threat and objective to enforcement, operation, evidence and recovery.</figcaption>
@@ -162,8 +166,9 @@ Metrics must connect deployment and health to security outcomes. Counting rules,
 
 <figure class="post-image post-image-wide">
   <img
-    src="{{ '/assets/img/3-reported-state.png' | relative_url }}"
-    alt="Authorization checkpoints across request, service, job, data, and download stages"
+    src="{{ '/assets/img/posts/security-control-operability/reported-state-vs-residual-path.webp' | relative_url }}"
+    alt="Green status indicators for security controls alongside an attack path that remains open."
+    width="1672" height="941"
     loading="lazy"
   >
   <figcaption>Healthy dashboards can coexist with viable attack paths when coverage, dependencies and real-world outcomes are not validated.</figcaption>
@@ -261,8 +266,9 @@ Control degradation is usually gradual. It rarely appears as a single catastroph
 
 <figure class="post-image post-image-wide">
   <img
-    src="{{ '/assets/img/4-drift.png' | relative_url }}"
-    alt="Authorization checkpoints across request, service, job, data, and download stages"
+    src="{{ '/assets/img/posts/security-control-operability/configuration-vs-control-drift.webp' | relative_url }}"
+    alt="Configuration drift changes the deployed setting, while control drift can weaken protection even when the original setting stays in place."
+    width="1672" height="941"
     loading="lazy"
   >
   <figcaption>A configuration may remain unchanged while architecture, trust relationships and threat conditions make the control ineffective.</figcaption>
@@ -310,8 +316,9 @@ The mature question is therefore not simply whether a control should fail open o
 
 <figure class="post-image post-image-wide">
   <img
-    src="{{ '/assets/img/5-control-states.png' | relative_url }}"
-    alt="Authorization checkpoints across request, service, job, data, and download stages"
+    src="{{ '/assets/img/posts/security-control-operability/control-states-and-recovery.webp' | relative_url }}"
+    alt="Control states from normal through degraded and recovery, with examples of unsafe-open and failed-closed behavior."
+    width="1672" height="941"
     loading="lazy"
   >
   <figcaption>Resilient controls preserve critical security properties during failure and restore normal operation without creating unmanaged bypasses.</figcaption>
@@ -341,8 +348,9 @@ A control dashboard can be accurate and still produce the wrong executive conclu
 
 <figure class="post-image post-image-wide">
   <img
-    src="{{ '/assets/img/6-control-stack.png' | relative_url }}"
-    alt="Authorization checkpoints across request, service, job, data, and download stages"
+    src="{{ '/assets/img/posts/security-control-operability/control-evidence-stack.webp' | relative_url }}"
+    alt="Six levels of control evidence from deployment through residual risk, with recovery and data freshness shown as context."
+    width="1672" height="941"
     loading="lazy"
   >
   <figcaption>Deployment proves presence; risk-weighted coverage, integrity, efficacy and residual-risk analysis provide stronger evidence of actual security.</figcaption>

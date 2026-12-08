@@ -1,0 +1,49 @@
+old filename	new path under assets/img	verified alternative text
+logo.svg	brand/innershell-logo.svg	-
+authentication-to-authorization-boundary.svg	posts/beyond-authentication/authentication-to-authorization-boundary.svg	A successful sign-in establishes identity, while authorization decisions limit what that identity can reach.
+authorization-blast-radius-clean.svg	posts/beyond-authentication/authorization-blast-radius.svg	Diagram tracing identity context from the perimeter through internal authorization decisions.
+authorization-surface-vs-api-surface.svg	posts/beyond-authentication/authorization-surface-vs-api-surface.svg	A small set of public API endpoints contrasted with authorization decisions across internal services and data.
+access-control-radius.png	posts/beyond-authentication/access-control-detection.webp	Access control pairs prevention decisions with signals of unusual behavior for detection and response.
+simulated_scenario_saas_architecture.svg	posts/beyond-authentication/saas-export-architecture.svg	Multi-tenant SaaS diagram showing SSO, an API gateway, a reporting service, a worker, storage, and signed URLs.
+1-visible-control.png	shared/operable-security-control.webp	Diagram contrasting visible security tools and policies with the people, processes, and evidence needed to operate them.
+2-control-chain.png	posts/security-control-operability/control-chain.webp	Control chain from threat and objective through enforcement, deployment, telemetry, and recovery.
+3-reported-state.png	posts/security-control-operability/reported-state-vs-residual-path.webp	Green status indicators for security controls alongside an attack path that remains open.
+4-drift.png	posts/security-control-operability/configuration-vs-control-drift.webp	Configuration drift changes the deployed setting, while control drift can weaken protection even when the original setting stays in place.
+5-control-states.png	posts/security-control-operability/control-states-and-recovery.webp	Control states from normal through degraded and recovery, with examples of unsafe-open and failed-closed behavior.
+6-control-stack.png	posts/security-control-operability/control-evidence-stack.webp	Six levels of control evidence from deployment through residual risk, with recovery and data freshness shown as context.
+QILIN_1.png	posts/qilin-ransomware-2026/mitre-qilin-actor-table.png	MITRE ATT&CK table listing Water Galura and Moonstone Sleet in connection with Qilin.
+QILIN_2.png	posts/qilin-ransomware-2026/ransomware-as-a-service-model.png	Diagram showing ransomware development, affiliate distribution, and revenue sharing.
+QILIN_3.png	posts/qilin-ransomware-2026/synnovis-impact-infographic.png	BlackFog infographic summarizing the financial, data exposure, and patient care impact reported for the Synnovis incident.
+QILIN_4.png	posts/qilin-ransomware-2026/behavior-driven-threat-hunting.png	Vectra diagram outlining five stages of a behavior-driven threat hunt.
+QILIN_5.png	posts/qilin-ransomware-2026/qilin-initial-access-taxonomy.png	Securin diagram grouping reported Qilin entry points by vulnerability exposure, credentials, social engineering, and external access.
+QILIN_6.png	posts/qilin-ransomware-2026/ransomware-encryption-comparison.png	Comparison table of symmetric and asymmetric encryption algorithms across ransomware families.
+QILIN_7.jpg	posts/qilin-ransomware-2026/ransomware-backup-strategy.jpg	Backup strategy graphic calling for multiple copies, automation, encryption, and restore testing.
+QILIN_8.png	posts/qilin-ransomware-2026/chile-ransomware-tracker.png	Ransomware tracker cards for six organizations listed in Chile.
+QILIN_9.png	posts/qilin-ransomware-2026/chile-public-health-incident-notice.png	Chile's public health institute announces the temporary unavailability of several online services.
+QILIN_10.png	posts/qilin-ransomware-2026/globalprotect-advisory-excerpt.png	Screenshot of Arctic Wolf's advisory discussing a GlobalProtect authentication flaw.
+1.png	posts/chile-south-america-threat-landscape-2025-2026/latin-america-cyberattack-statistics.png	Infobae excerpt reporting an average of 3,048 weekly cyberattacks per organization in Latin America in 2025.
+2.png	posts/chile-south-america-threat-landscape-2025-2026/telefonica-forum-claim.png	Forum screenshot claiming a Telefonica data leak.
+3.png	posts/chile-south-america-threat-landscape-2025-2026/chilean-telecom-investigation-headline.png	24 Horas headline on a Chilean police investigation into possible espionage involving telecommunications operators.
+4.webp	posts/chile-south-america-threat-landscape-2025-2026/dragonforce-ransomhub-message.webp	Screenshot of a DragonForce message mentioning RansomHub and its affiliates.
+5.avif	posts/chile-south-america-threat-landscape-2025-2026/ransomware-group-counts-chart.avif	Bar chart comparing reported counts for five ransomware groups, with Qilin first and The Gentlemen second.
+6.png	posts/chile-south-america-threat-landscape-2025-2026/chile-official-gazette-oiv-list.png	Chilean Official Gazette notice approving the list of operators of vital importance from the second phase of designation.
+7.png	posts/chile-south-america-threat-landscape-2025-2026/chile-recent-ransomware-listings.png	SOCRadar tracker table of recent ransomware listings for Chile, including claimed organizations and groups.
+8.png	posts/chile-south-america-threat-landscape-2025-2026/tanner-tracker-entry.png	Ransomware tracker screenshot showing the Tanner listing attributed to Qilin.
+9.png	posts/chile-south-america-threat-landscape-2025-2026/tanner-investigation-headline.png	Interferencia investigation headline and screenshot of the Tanner leak-site listing.
+10.png	posts/chile-south-america-threat-landscape-2025-2026/anci-qilin-incident-alert.png	Chile's national cybersecurity agency posts an alert about an ongoing incident attributed to Qilin.
+11.png	posts/chile-south-america-threat-landscape-2025-2026/clinica-maitenes-tracker-entry.png	Ransomware tracker entry showing the Qilin claim for Clinica Maitenes.
+12.jpg	posts/chile-south-america-threat-landscape-2025-2026/qilin-network-mark.jpg	Qilin Network wordmark on a dark background.
+13.webp	posts/chile-south-america-threat-landscape-2025-2026/the-gentlemen-mark.webp	The Gentlemen ransomware group's black-and-white wordmark and illustration.
+14.jpg	posts/chile-south-america-threat-landscape-2025-2026/akira-site-screenshot.jpg	Screenshot of Akira's green-on-black site.
+15.png	posts/chile-south-america-threat-landscape-2025-2026/clickfix-campaign-diagram.png	Zscaler diagram of a ClickFix campaign delivering remote access malware.
+16.png	posts/chile-south-america-threat-landscape-2025-2026/argentine-army-qilin-alert.png	Dexpose alert reporting that Qilin claimed the Argentine Army as a target.
+17.png	posts/chile-south-america-threat-landscape-2025-2026/colombia-justice-ministry-incident-headline.png	Vanguardia headline on the Colombian Ministry of Justice's confirmation of a cybersecurity incident affecting digital services.
+18.png	posts/chile-south-america-threat-landscape-2025-2026/breeze-comet-brazil-headline.png	Google Threat Intelligence Group and Mandiant headline on the financially motivated group BREEZE COMET targeting Brazil.
+19.png	posts/chile-south-america-threat-landscape-2025-2026/famoussparrow-latin-america-report.png	The Record article excerpt about FamousSparrow targeting Latin American organizations.
+20.png	posts/chile-south-america-threat-landscape-2025-2026/jadeprox-phishing-chain.png	Diagram showing the phishing and malware delivery stages reported for JADEPROX.
+21.webp	posts/chile-south-america-threat-landscape-2025-2026/initial-access-broker-model.webp	Diagram of how initial access brokers sell compromised access to other actors.
+22.jpg	posts/chile-south-america-threat-landscape-2025-2026/qilin-edr-impairment-chain.jpg	Cisco Talos diagram of a Qilin-related infection chain that ends with impairment of endpoint defenses.
+23.png	shared/operable-security-control.webp	Diagram contrasting visible security tools and policies with the people, processes, and evidence needed to operate them.
+24.jpg	posts/chile-south-america-threat-landscape-2025-2026/gartner-threat-priority-matrix.jpg	Gartner matrix comparing cyber threats by threat-actor signal and potential advantage.
+test.svg	-	-
+access-control-detection-model.svg	-	-
