@@ -1,542 +1,153 @@
 ---
 title: "A Security Control Is Not Real Until It Can Be Operated"
-description: "A framework for evaluating whether a security control can be deployed, observed, tested, recovered, and governed under real operating conditions."
+description: "A framework for evaluating security controls through coverage, operational evidence, failure and recovery, and the risk that remains."
 topic: Security Engineering
-publication_type: Framework
+publication_type: Technical Framework
 permalink: /2026/07/22/A_Security_Control_Is_Not_Real_Until_It_Can_Be_Operated.html
+last_modified_at: 2026-12-13
 redirect_from:
   - /2026/07/22/Un_Control_de_Seguridad_No_Es_Real_Hasta_Que_Pueda_Operarse.html
 ---
 
-*Why deployment, observability, ownership, recovery and validation determine whether security exists beyond policy and tooling.*
+Imagine a company reporting 98% endpoint detection and response (EDR) deployment. The figure could be entirely accurate. I would still want to know which machines make up the remaining 2%, whether the installed agents can enforce the expected policy, and what happens when an agent stops reporting. If the missing machines include the systems used to administer the rest of the environment, the deployment figure tells us very little about the remaining attack paths.
 
-**Diego Concha, Innershell Labs**
+There is nothing wrong with measuring deployment. The problem is treating it as evidence for a different claim: that the organization can prevent, detect or contain a particular threat. A detection rule can be correctly written and receive incomplete telemetry. A patching process can meet its SLA while leaving an exposed production service vulnerable. A control can reduce risk in some circumstances and offer substantially less protection in others.
 
-## Executive premise
+In an offensive assessment, I want to understand which of those circumstances made the difference. In an architecture review, I want to know whether the same problem will return after a change in the environment. Both questions require looking at the control as something that has to be operated, rather than only at the technology implementing it.
 
-> **CORE THESIS**
->
-> **A security control is not the mechanism an organization bought, configured or documented. It is the capability the organization can reliably deploy, observe, maintain, test, recover and govern under real operating conditions.**
+The argument here is not that a partially implemented control has no value. It is that we should be precise about the protection we are prepared to rely on. The following model connects a security objective with its operational dependencies, the evidence supporting it and the decisions that follow when the evidence is insufficient.
 
-<figure class="post-image post-image-wide">
-  <img
-    src="{{ '/assets/img/shared/operable-security-control.webp' | relative_url }}"
-    alt="Diagram contrasting visible security tools and policies with the people, processes, and evidence needed to operate them."
-    width="1491" height="1055"
-    loading="lazy"
-  >
-  <figcaption>A security mechanism becomes a control only when it is supported by ownership, telemetry, validation, recovery and measurable outcomes.</figcaption>
+## Start with the outcome you need
+
+A useful control description should make it possible for an engineer to design a test and for a risk owner to understand what remains exposed. “Deploy EDR” describes an activity. “Detect unauthorized execution on privileged administration endpoints and contain the affected host before it can be used to reach critical infrastructure” describes a possible outcome. It still needs a defined threat scenario, a scope and a measurable response requirement, but it gives the team a starting point.
+
+The distinction also prevents us from asking a control to do something outside its purpose. A preventive mechanism can block an operation; a detective mechanism can produce evidence of suspicious behavior; a response capability can limit subsequent damage. Each may contribute to the same objective, but an alert alone does not establish that an attack was contained. I would evaluate the individual control against its own purpose and then evaluate the combined capability against the loss scenario.
+
+### Define an operating contract
+
+I find it useful to capture the expected behavior as an operating contract: a concise agreement about what the control protects, how it works, what evidence is required and how the organization handles departures from normal operation. The term is a practical organizing device, not a formal standard or a new compliance framework. The detail should be proportional to the consequence of losing the control.
+
+| Dimension | What the contract should establish |
+| --- | --- |
+| Objective and threat | The asset, security property or loss scenario, and the outcome expected from the control. |
+| Scope and enforcement | Relevant resources, identities and paths; where decisions take effect; dependencies and exclusions. |
+| Operational health | How policy is distributed, how failures or stale data become visible, and what limits are acceptable. |
+| Ownership and exceptions | Who can maintain or change the control, approve temporary deviations and escalate unresolved risk. |
+| Failure and recovery | What may continue during degradation, what must stop, and how restoration is verified. |
+| Evidence and review | Acceptance criteria, test scope, evidence freshness and changes that trigger reassessment. |
+
+The same approach can be applied to an endpoint prevention policy, an IAM guardrail, a backup control or a detection pipeline. Some controls have no distinct policy decision point; others depend heavily on human intervention. The operating contract should describe the mechanism that actually exists rather than force every control into a single technical architecture.
+
+## A detection rule is only one part of the capability
+
+Consider a hypothetical cloud environment in which the SOC monitors unexpected creation of long-lived access credentials for privileged identities. The organization wants to identify suspicious activity and contain the affected identity within 15 minutes of the triggering event. That target is illustrative, not a universal recommendation or a measured result.
+
+The analytic may correctly identify the activity in a test account, yet production coverage depends on other systems: cloud audit logging, event forwarding, parsing, enrichment, the detection engine, alert routing and the response mechanism. The analytic itself can meet its requirement while the end-to-end capability fails to meet the containment objective.
+
+### Measure the complete response interval
+
+Suppose an event occurs at 10:00, becomes available to the SIEM at 10:09, generates an alert at 10:11 and results in containment at 10:19. The detection engine took two minutes from ingestion to alert generation, but the organization took 19 minutes from activity to containment. Reporting only the two-minute detection interval would hide the missed objective. These times describe a constructed example, not telemetry collected from a real environment.
+
+I would establish how each timestamp is captured, including source-event time, arrival, alert creation, acknowledgement and verified containment. Clock skew, retries and late arrivals can distort the intervals. Containment also needs a meaningful end condition: issuing a response command is not necessarily the same as confirming that the affected credential or session can no longer perform the relevant privileged operation.
+
+To operate that capability, the SOC needs a dependable telemetry contract with the platform team. It should establish the accounts and event types covered, required fields, expected delivery latency, handling of schema changes and missing data, and escalation when collection falls outside those limits. The response team also needs sufficient authority to act on the affected identity, with a defined path for decisions that could disrupt production.
+
+This changes the remediation decision. Improving the query will not resolve delayed forwarding; increasing analyst staffing will not recover events that were never collected. If an alert reaches the wrong queue because its ownership data is stale, the relevant fix belongs at the enrichment or routing boundary. A control owner needs to see those dependencies even when other teams operate them.
+
+### Coverage is a separate question
+
+Two shorter examples illustrate why a healthy mechanism should not be mistaken for a healthy capability. An application allowlisting engine may correctly enforce its current policy while a broad development exception permits activity the security objective was supposed to restrict. A patch management platform may achieve a high SLA-compliance rate while the remaining vulnerable assets include externally reachable services that support critical operations.
+
+These are different failure modes. The first may require narrower policy semantics, explicit exception review and a validation of the actual execution property. The second requires exposure-aware prioritization and evidence that compensating controls genuinely protect the unpatched services. Neither problem is necessarily solved by deploying more agents or increasing the percentage shown on a dashboard.
+
+## Measure what the evidence supports
+
+I would keep the main evidence dimensions separate. Deployment describes whether a mechanism is present. Coverage describes which parts of the relevant risk surface it reaches. Health describes whether it can currently perform its function. Policy integrity concerns whether the configured behavior matches the intended property. Efficacy concerns the outcome of relevant tests. Recovery and operational friction describe whether that protection can be sustained. Residual risk describes what remains possible given the evidence and its limitations.
+
+Each answers a different question. A control that passes functional tests can still have incomplete coverage. A healthy endpoint agent can be enforcing an insufficient policy. Good coverage and a recent test may justify confidence in a particular scenario, but neither establishes a general probability of stopping attacks.
+
+### Use a denominator that represents the risk
+
+Consider another illustrative environment with 100 production cloud accounts. Ninety have verified audit-event delivery, five are known to lack the required collection and five have no reliable recent evidence. Reporting coverage as 90 out of 95 would silently exclude the unknown accounts. Reporting 90% verified coverage, 5% known gaps and 5% unknown is more useful, provided the inventory of 100 accounts is itself reasonably complete.
+
+Even that breakdown can hide concentration risk. The five uncovered accounts might contain workloads with little access to sensitive resources, or they might host the identity and deployment infrastructure for the entire platform. I would report coverage by relevant exposure and criticality, including privileged paths and shared dependencies. If weights are used to produce an aggregate coverage figure, their basis must be documented; an arbitrary weighting scheme does not turn coverage into a quantitative estimate of risk reduction.
+
+Detection efficacy requires equal care. A result of 8 successful detections in 10 selected adversarial test cases describes the test set, conditions and acceptance criteria. It does not establish an 80% likelihood of detecting a future intrusion. Track the cases individually, including legitimate actions that should remain possible, alert noise and what happened after detection.
+
+For operational reporting, include the evidence timestamp, tested policy or software version, relevant scope and excluded or unknown populations. A previously passing test can become stale after a platform change. Similarly, a missing heartbeat is not evidence of healthy enforcement. It should be represented as degraded or unknown until there is sufficient evidence to make a more specific determination.
+
+## Controls can drift without changing configuration
+
+Configuration drift is relatively easy to describe: a deployed setting diverges from its approved baseline. Control drift is broader. I use the term for changes in the environment or threat assumptions that weaken the intended protection even when the mechanism remains configured exactly as approved.
+
+Return to the cloud detection example. Assume the logging configuration is unchanged and all enrolled accounts continue to report normally. A new production account is created outside the onboarding process. The SIEM can remain healthy and every existing configuration check can pass, even though the organization has lost coverage of part of its current production environment. Nothing in the old policy needed to change for the assurance claim to become incomplete.
+
+<figure class="post-image">
+  <img src="{{ '/assets/img/posts/security-control-operability/cloud-audit-coverage-drift.png' | relative_url }}" alt="Two rows contrast disabling logging in an enrolled account with creating a new production account outside an unchanged collection policy. Both produce missing audit coverage." width="1550" height="650" loading="lazy">
+  <figcaption>Figure 1. Two illustrative failure paths: configuration drift changes the approved setting; control drift can follow a change in the protected environment while the original setting remains intact.</figcaption>
 </figure>
 
-Organizations often describe their security posture through inventories: identity controls, endpoint agents, SIEM rules, hardening baselines, patching tools, data loss prevention, privileged access management and dozens of policies. The inventory may be accurate, yet it can still create a misleading impression. A component may exist while the capability it is supposed to create does not.
+This matters whenever security mechanisms are assessed independently of the systems they protect. A new integration may introduce a route around an existing network restriction. An application release may change the event schema consumed by a detection. A recovery procedure may begin relying on a service that shares the same failure domain as the protected system. Configuration compliance alone cannot establish whether the original security objective still holds.
 
-A policy can be correct but unenforced. A configuration can be deployed but gradually drift. An endpoint agent can be installed but unhealthy. A detection can exist but depend on telemetry that is incomplete. A patch can be available but operationally impossible to deploy to the assets that matter most. A security platform can report impressive coverage while silently excluding the systems that carry the greatest business risk.
+Continuous monitoring should therefore use independently maintained sources of scope, as well as signals from the control itself. For the cloud example, reconcile the authoritative account inventory against the telemetry inventory and investigate mismatches. Use test events to check the ingestion path and reassess the analytic when event semantics or permissions change. The appropriate frequency depends on how quickly the environment can change and how long the organization can tolerate undetected loss of coverage. This is consistent with the emphasis on ongoing control visibility in [NIST SP 800-137](https://csrc.nist.gov/pubs/sp/800/137/final).
 
-**The difference between a control that exists and one that merely appears to exist is operational reality.** Security becomes real only when the organization understands what the control is expected to prevent or detect, where it makes decisions, how it is deployed, what population it covers, what happens when it fails, who owns it, how exceptions are governed and how effectiveness is demonstrated.
+### Treat exceptions as part of the effective policy
 
-For a CISO, this is not a semantic distinction. It is the difference between funded capability and unrecognized exposure. For engineers, it is the difference between a feature and a dependable system. For incident responders, it is the difference between expected containment and discovering during an incident that the control was never operating in the critical path.
+An approved exception may be entirely justified, especially in production systems with safety, compatibility or continuity requirements. But its presence changes what the organization can claim about the control. If a specific system is excluded from prevention, the effective policy for that system is different from the documented default.
 
+I would record the affected assets and operations, the newly viable loss scenario, the reason for the deviation, the compensating measures and the people responsible for reviewing it. A temporary exception should have an expiration or a clear review trigger; a permanent exception should be explicitly modeled as part of the intended policy, with its residual risk accepted at the appropriate level. Whether compensating measures exist is less important than whether they work for the specific exposure.
 
-## 1. The comforting illusion of control
+This is also why ownership cannot stop at the product administrator. Someone must be able to coordinate changes across the control’s dependencies and escalate risk when the security objective cannot be met. The engineering owner can own the capability without personally accepting all the business risk; the latter belongs to an appropriately authorized risk owner.
 
-Security programs naturally gravitate toward things that can be counted. Products can be purchased, licenses can be assigned, policies can be approved, rules can be enabled and projects can be marked complete. These are necessary activities, but they are not proof that risk has been reduced.
+## Design for failure and recovery
 
-The illusion begins when the organization treats the existence of a mechanism as evidence of an operating capability. A control is then represented by a binary statement: MFA is enabled, EDR is deployed, logging is centralized, critical vulnerabilities are patched, privileged access is controlled. Each statement compresses a complex system into a checkbox.
+A control can introduce its own availability and operational risks. If a network dependency fails, the choice between allowing and denying activity should follow the security and continuity requirements of the affected operation. Some operations must fail closed; others can continue under a bounded degraded mode with explicit restrictions. Neither choice is inherently correct for every environment.
 
-That compression hides the questions that determine whether the statement is materially true:
+In the cloud detection example, losing the forwarding pipeline does not necessarily justify shutting down every workload. It does mean that the affected scope can no longer be treated as fully monitored. Operators should know which accounts are blind, how long the blind interval has lasted and whether an alternative source or temporary restriction can reduce exposure. High-risk administrative changes may warrant additional safeguards during the outage, while essential business operations can continue if the remaining risk is acceptable.
 
-- Enabled for whom, on which systems and through which authentication paths?
-
-- Deployed to what percentage of the relevant population, measured against which denominator?
-
-- Healthy at what point in time, and how quickly is an unhealthy state detected?
-
-- Capable of preventing the threat scenario that justified the investment?
-
-- Observable when bypassed, degraded or operating in a fallback mode?
-
-- Owned by a team with authority, capacity and incentives to maintain it?
-
-- Validated against realistic adversarial behavior, not only vendor documentation?
-
-- Recoverable when an update, dependency or policy change creates business disruption?
-
-A mature security program cannot avoid abstraction; executives need concise representations of posture. But abstraction becomes dangerous when it removes the conditions under which a control is effective. The board may hear that phishing-resistant MFA is deployed, while the incident response team later discovers that administrators can still authenticate through a legacy path, service accounts are exempt, session tokens are reusable and device trust is not enforced for the workflows that matter.
-
-> **THE EXECUTIVE DISTINCTION**
->
-> **The question is not whether the organization purchased or enabled the control. The question is whether the control changes the outcome of the scenario it was designed to address.**
-
-### Control intent is not control reality
-
-A policy expresses intent. A technical mechanism creates the possibility of enforcement. An operational control exists only when the mechanism is embedded in a maintained system of people, processes, dependencies, telemetry and decisions.
-
-This is why two organizations can own the same security technology and carry radically different risk. One has mapped the control to threat scenarios, established ownership, engineered deployment and rollback, tested failure modes, instrumented health and coverage, and validated the result. The other has enabled default settings, accepted broad exceptions and relies on the product dashboard as its primary source of assurance.
-
-## 2. A control is a system, not a configuration
-
-Security controls are often discussed as isolated mechanisms: a rule, agent, policy, gateway, restriction or approval. In production, however, every meaningful control is a distributed socio-technical system. It depends on assets, identity, software versions, network paths, telemetry pipelines, administrative processes, support teams, vendor services and business behavior.
-
-Consider application allowlisting. The enforcement component may be a policy engine in the operating system. But the actual control includes software inventory, certificate trust, packaging workflows, exception handling, update channels, help desk procedures, emergency bypass, policy distribution, compatibility testing, endpoint health, audit data and a process for identifying drift. If any of these elements fails, the control may become unavailable, ineffective or operationally intolerable.
-
-The same pattern applies to authorization, endpoint protection, cloud guardrails, patching, detection rules, data controls and phishing-resistant authentication. The enforcement point is only one component. The control is the entire chain that makes the enforcement reliable and sustainable.
-
-<figure class="post-image post-image-wide">
-  <img
-    src="{{ '/assets/img/posts/security-control-operability/control-chain.webp' | relative_url }}"
-    alt="Control chain from threat and objective through enforcement, deployment, telemetry, and recovery."
-    width="1491" height="1055"
-    loading="lazy"
-  >
-  <figcaption>Security effectiveness depends on the complete chain—from threat and objective to enforcement, operation, evidence and recovery.</figcaption>
+<figure class="post-image">
+  <img src="{{ '/assets/img/posts/security-control-operability/cloud-audit-pipeline-recovery.png' | relative_url }}" alt="Four states: normal, degraded, recovery, verified normal. A failed recovery check loops back to degraded, maintaining compensating measures." width="1550" height="670" loading="lazy">
+  <figcaption>Figure 2. An illustrative recovery sequence for the cloud audit pipeline. Restoring the dependency starts recovery; verifying telemetry and response is what supports returning to normal operation.</figcaption>
 </figure>
 
-### The control chain
+The recovery check should distinguish a working connection from a restored security capability. In this example, verify that new events arrive within the required interval, confirm the detection and response path with an approved test, and reconcile the backlog where available. If events were lost rather than delayed, record the blind interval explicitly. Restarting the forwarder does not reconstruct missing evidence.
 
-| **Component** | **What it must answer** |
+Rollback deserves the same attention. A policy change that causes unacceptable operational disruption may need to be reversed, but the previous policy could reopen a known exposure. Staged deployment, a restricted operating mode or temporary compensating controls can be preferable to an unmanaged bypass. The decision depends on the affected security property, service criticality and available alternatives. Recovery ends when those conditions have been verified, not when the incident ticket is closed.
+
+## What I would validate before relying on a control
+
+A useful assessment begins with an agreed objective and scope. Reviewing architecture, configuration and operational documentation can establish whether the control has been designed and implemented as intended. Interviews can reveal undocumented dependencies or ownership conflicts. Functional and adversarial testing can then challenge the behavior that the design claims to provide. These forms of evidence complement each other; [NIST SP 800-53A Rev. 5](https://csrc.nist.gov/pubs/sp/800/53/a/r5/final) provides established assessment procedures that can be tailored to the relevant controls.
+
+For a high-impact capability, I would exercise both expected and unexpected operating conditions, with authorization and appropriate safety constraints. Testing a detection pipeline only when all dependencies are healthy leaves the most important failure assumptions untouched. Testing a prevention mechanism only against prohibited actions also leaves its effect on legitimate business activity unknown.
+
+| Review condition | Evidence or decision required |
 | --- | --- |
-| **Threat scenario** | The behavior, condition or loss pathway the organization intends to reduce. |
-| **Security objective** | The property that must remain true, such as only approved software may execute or only authorized identities may access tenant-scoped data. |
-| **Decision point** | Where the system evaluates policy or context. |
-| **Enforcement point** | Where the action is allowed, blocked, limited or transformed. |
-| **Distribution mechanism** | How policy, configuration or code reaches the relevant population. |
-| **Telemetry path** | How decisions, failures, bypasses and health states become observable. |
-| **Operational owner** | Who is accountable for maintaining the capability and resolving conflict. |
-| **Exception system** | How deviations are approved, compensated, reviewed and expired. |
-| **Validation method** | How the organization demonstrates that the expected security property holds. |
-| **Recovery path** | How the control can be rolled back, restored or operated in a degraded state. |
+| Design and baseline | Map the loss scenario to actual enforcement, dependencies, scope and approved configuration. |
+| Functional behavior | Show that required legitimate activity works and that defined negative cases are blocked, detected or otherwise handled as intended. |
+| Adversarial challenge | Exercise representative threat scenarios in an authorized environment and identify which control changed the outcome, if any. |
+| Missing or degraded dependency | Verify that the loss of coverage becomes visible, escalation occurs and the agreed restricted behavior is maintained. |
+| Recovery and regression | Verify restoration end to end, including critical exceptions, and repeat relevant tests after material changes. |
 
-A control that cannot answer these questions is not necessarily useless. It may still reduce risk. But the organization does not yet understand it well enough to claim dependable assurance.
+In a red team exercise, I would connect the observed result to the control that was expected to interrupt the scenario. Was the action prevented? If it was allowed, did the activity produce the necessary telemetry? Did the SOC recognize it and act within the required time? Was containment verified? The point is to locate the first failed assumption and any downstream compensating controls, not to declare the entire security program ineffective because one attack path was viable.
 
-## 3. The twelve properties of an operable control
+Passing a set of tests is evidence for the tested conditions and version. It does not establish that the control will withstand every future adversarial technique or dependency failure. The strongest assurance comes from combining a sound design, operational evidence and tests that target its material assumptions, then reassessing those assumptions when they change.
 
-A practical way to challenge a control is to evaluate twelve properties. These are not a compliance checklist. They are the minimum questions required to determine whether the control survives contact with production reality.
+### Make the result useful for the risk owner
 
-### 1. Security objective
+The practical output I want from this assessment is a decision that engineering and management can act on. It should state the protection observed, the limits of that evidence, the remaining exposure and the action needed. A maturity score or a single green status can obscure those details; a system can be well managed in general and still fail a critical requirement.
 
-The control must protect a defined property, not merely satisfy a technology category. "Deploy EDR" is an activity. "Detect and contain unauthorized code execution on managed endpoints before lateral movement" is an objective.
+For example, a concise assessment record for the hypothetical cloud capability might read as follows. The numbers below are illustrative and reuse the preceding examples; they are not results of an executed exercise.
 
-### 2. Threat scenario
-
-The organization should know which actor behavior, misuse case or failure condition the control is expected to change. Without a scenario, configuration decisions become arbitrary and effectiveness cannot be tested.
-
-### 3. Decision and enforcement points
-
-The control must be placed where the relevant action can actually be influenced. A policy evaluated after data has already left the trust boundary is not an effective prevention control.
-
-### 4. Deployment mechanism
-
-The organization needs a repeatable method to distribute policy and code, verify receipt and handle version divergence. Manual configuration does not scale into reliable assurance.
-
-### 5. Coverage
-
-Coverage requires the correct denominator. Ninety-eight percent endpoint coverage may be poor if the missing two percent contains build systems, domain controllers or privileged administrator workstations.
-
-### 6. Telemetry
-
-A control must produce evidence about decisions, health, bypass, errors and degraded states. Event logging without control context often proves activity but not correct enforcement.
-
-### 7. Ownership
-
-There must be a team that owns policy, technology, operational support, risk decisions and improvement. Shared responsibility without explicit decision rights often becomes no responsibility.
-
-### 8. Exceptions
-
-Exceptions must have rationale, owner, scope, compensating controls, expiry and review. Otherwise the exception layer gradually becomes the real security architecture.
-
-### 9. Rollback and recovery
-
-Security changes can disrupt production. A control that cannot be safely rolled back or recovered will either be deployed too slowly or bypassed under pressure.
-
-### 10. Validation
-
-The control must be tested against realistic failure and adversarial conditions. Configuration review confirms intent; control validation demonstrates behavior.
-
-### 11. Maintenance
-
-Threats, assets, dependencies and business workflows change. A control without maintenance degrades even when the technology remains installed.
-
-### 12. Effectiveness metrics
-
-Metrics must connect deployment and health to security outcomes. Counting rules, agents or policy assignments is not enough.
-
-> **OPERATIONAL STANDARD**
->
-> **If a control cannot be deployed consistently, observed continuously, supported operationally, challenged realistically and recovered safely, its security value is conditional - and that condition should be visible to risk owners.**
-
-<figure class="post-image post-image-wide">
-  <img
-    src="{{ '/assets/img/posts/security-control-operability/reported-state-vs-residual-path.webp' | relative_url }}"
-    alt="Green status indicators for security controls alongside an attack path that remains open."
-    width="1672" height="941"
-    loading="lazy"
-  >
-  <figcaption>Healthy dashboards can coexist with viable attack paths when coverage, dependencies and real-world outcomes are not validated.</figcaption>
-</figure>
-
-## 4. Five realistic failure scenarios
-
-The following examples are intentionally realistic rather than spectacular. They show how controls fail in mature organizations without being completely absent. In each case, the dashboard can remain green while the loss pathway remains open.
-
-### Scenario 1: phishing-resistant MFA with a reusable session problem
-
-| **Scenario** | **The organization deploys FIDO2 authentication to privileged users and reports 96 percent adoption.** |
+| Assessment field | Illustrative record |
 | --- | --- |
-| **Risk** | Account takeover of administrators could expose cloud control planes, identity infrastructure and sensitive business data. |
-| **Technical reality** | Interactive authentication is strongly protected, but long-lived browser sessions are not device-bound, token revocation is inconsistent across SaaS applications, legacy administrative tooling remains exempt and help-desk recovery can reset authentication factors without equivalent assurance. |
-| **Executive view** | The program reports that privileged users have phishing-resistant MFA. Leadership reasonably assumes credential phishing is no longer a material pathway to administrative compromise. |
-| **Failure mode** | An infostealer captures session material from a managed but temporarily unhealthy endpoint. The attacker replays the session against a SaaS administration console that does not require device posture or step-up authentication for high-impact actions. |
-| **Security engineering lesson** | Authentication strength is only one part of the control system. Session lifecycle, device trust, revocation, recovery and sensitive-action enforcement determine whether the intended risk reduction persists after login. |
+| Objective | Identify suspicious privileged credential creation and verify containment within 15 minutes of the triggering event. |
+| Observed scope | 90 of 100 known production accounts have verified event delivery; 5 are known gaps and 5 are unknown. Inventory completeness remains an assumption. |
+| Test outcome | One constructed end-to-end case reaches verified containment in 19 minutes. The 15-minute objective is not met in this case. |
+| Remaining exposure | Unmonitored accounts and delayed response may allow privileged activity to continue. Impact depends on affected identities and account criticality. |
+| Decision and follow-up | Prioritize high-impact collection gaps; investigate forwarding latency and response delays. Assign corrective actions and a retest deadline. Escalate any interim risk for explicit acceptance. |
 
-The control did not fail because FIDO2 was weak. It failed because the security objective was framed too narrowly. "Require phishing-resistant authentication" became the implementation objective, while the real risk objective should have been "prevent stolen credentials or session material from enabling unauthorized privileged actions."
+That record is more actionable than a statement that the detection is deployed or a numerical maturity score. It makes clear what needs investigation, which teams need to act, and what evidence would support a different conclusion. A follow-up assessment should test the specific failure condition rather than merely verify that the original remediation ticket has been closed.
 
-### Scenario 2: application allowlisting with an exception architecture
+I would apply the same reasoning when deciding whether to buy another product, widen deployment or invest in engineering. Sometimes the missing capability is an additional mechanism. Sometimes it is better coverage of the existing one, a narrower policy, more dependable telemetry, or a recovery process that people can actually execute. The useful security decision depends on knowing which of those problems the organization has.
 
-| **Scenario** | **Application allowlisting is enabled across corporate endpoints to reduce execution of unapproved software.** |
-| --- | --- |
-| **Risk** | Malware execution, unauthorized administration tools and user-installed software create a path to credential theft and lateral movement. |
-| **Technical reality** | Policy is centrally distributed, but developer workstations receive broad path-based exclusions, emergency support accounts can disable enforcement, unsigned scripts are allowed through trusted interpreters and policy updates are paused for systems with compatibility issues. |
-| **Executive view** | The organization can state that allowlisting is deployed on nearly all endpoints and may treat malware execution as substantially reduced. |
-| **Failure mode** | An attacker uses a signed, trusted interpreter to execute code from a permitted development path. The endpoint agent reports healthy because the mechanism is functioning exactly as configured. |
-| **Security engineering lesson** | Coverage of the enforcement engine is not equivalent to coverage of the security property. Exceptions, trusted execution paths and administrative bypasses must be included in the threat model and tested as part of the control. |
-
-This is a common form of control failure: the mechanism operates correctly, but the policy model does not protect the intended invariant. Security cannot be measured only by whether the agent is installed or enforcement is enabled.
-
-### Scenario 3: a detection rule without a dependable telemetry contract
-
-| **Scenario** | **The SOC deploys a high-confidence detection for suspicious creation of cloud access keys followed by unusual API activity.** |
-| --- | --- |
-| **Risk** | A compromised identity could create persistent credentials and operate outside normal authentication controls. |
-| **Technical reality** | The analytic is sound, but audit logging is not enabled in every account, some high-volume events are sampled, timestamps are normalized inconsistently and the alert depends on enrichment from an ownership database that is often stale. |
-| **Executive view** | The rule is present in the SIEM, mapped to an adversary technique and included in detection coverage reporting. |
-| **Failure mode** | The attacker performs the activity in an account whose logs are delayed by a misconfigured forwarding pipeline. When the events arrive, missing ownership context routes the alert to a low-priority queue and no response occurs within the useful containment window. |
-| **Security engineering lesson** | A detection is a control only when the telemetry source, schema, latency, enrichment, alert routing, analyst action and response path are engineered as one operating capability. |
-
-Detection engineering often fails at the boundaries between teams. The security team owns the rule, a platform team owns the logs, another group owns asset data and the SOC owns response. Without an explicit telemetry contract and end-to-end owner, everyone can complete their task while the control remains unreliable.
-
-### Scenario 4: patch enforcement that excludes the systems with the greatest consequence
-
-| **Scenario** | **A critical vulnerability is actively exploited. The organization has an enterprise patch management platform and a seven-day SLA for critical issues.** |
-| --- | --- |
-| **Risk** | Exploitation of exposed systems could enable initial access, operational disruption or compromise of sensitive data. |
-| **Technical reality** | Most user endpoints can be patched automatically. Critical production systems require vendor certification, specialized testing windows and coordinated shutdown. Several assets are not represented correctly in the inventory because ownership is distributed across business units. |
-| **Executive view** | The dashboard shows 93 percent remediation within SLA, supporting a conclusion that the vulnerability is under control. |
-| **Failure mode** | The unpatched seven percent includes the externally reachable systems with the highest business impact. Compensating network controls are assumed but not validated, and temporary detection is not deployed consistently. |
-| **Security engineering lesson** | Risk-weighted coverage matters more than population averages. Patch management is an operational risk system involving inventory, ownership, exposure, exploitability, change risk, compensating controls, validation and recovery. |
-
-A useful executive question is not "What percentage is patched?" It is "Which loss scenarios remain possible after the current remediation state, and what evidence supports the compensating controls for the assets that cannot yet be patched?"
-
-### Scenario 5: service-account restriction without lifecycle ownership
-
-| **Scenario** | **The organization prohibits interactive use of service accounts and requires least privilege for machine identities.** |
-| --- | --- |
-| **Risk** | Long-lived credentials and overprivileged non-human identities can provide durable access that is difficult to attribute and revoke. |
-| **Technical reality** | New service accounts are created through a controlled workflow, but inherited accounts have unclear owners, credential rotation breaks legacy integrations, workload permissions are copied from broad templates and monitoring focuses on authentication failure rather than unexpected successful use. |
-| **Executive view** | Policy, access review and secrets tooling create the appearance of a mature non-human identity program. |
-| **Failure mode** | A dormant integration account with broad read permissions is reused from a new workload. Authentication succeeds, the credential has not expired and the activity is not considered anomalous because no expected-use baseline exists. |
-| **Security engineering lesson** | Machine identity controls require ownership, intended-use modeling, credential lifecycle, authorization boundaries, behavioral telemetry and safe rotation. A policy without lifecycle engineering cannot govern a population that changes continuously. |
-
-## 5. How controls degrade after successful deployment
-
-The most dangerous controls are not always the ones that were never implemented. They are the controls that were implemented successfully, became trusted by leadership and then degraded without changing their label in the risk register.
-
-Control degradation is usually gradual. It rarely appears as a single catastrophic failure. Instead, the control loses integrity through ordinary operational pressure:
-
-- New assets are created outside the deployment workflow.
-
-- A business-critical application requires a temporary exception that becomes permanent.
-
-- A vendor changes an API, breaking health or telemetry collection.
-
-- An agent remains installed but stops receiving policy updates.
-
-- A new identity path bypasses the original enforcement point.
-
-- A merger introduces systems that use different ownership and logging models.
-
-- A detection continues to execute after the underlying event schema changes.
-
-- A patch process optimizes for completion percentages rather than residual exposure.
-
-- A support team creates an emergency bypass and later incorporates it into routine operations.
-
-- The threat model changes, but the control objective does not.
-
-### Configuration drift is only one form of control drift
-
-<figure class="post-image post-image-wide">
-  <img
-    src="{{ '/assets/img/posts/security-control-operability/configuration-vs-control-drift.webp' | relative_url }}"
-    alt="Configuration drift changes the deployed setting, while control drift can weaken protection even when the original setting stays in place."
-    width="1672" height="941"
-    loading="lazy"
-  >
-  <figcaption>A configuration may remain unchanged while architecture, trust relationships and threat conditions make the control ineffective.</figcaption>
-</figure>
-
-Configuration drift is visible when the deployed state diverges from a baseline. Control drift is broader. The configuration may remain identical while the environment around it changes enough to make the control ineffective.
-
-A network rule may still block the same ports, but workloads have moved to a managed service that uses a different path. A detection may still match the same pattern, but the adversary now achieves the objective through an API. An authorization policy may be unchanged, but a new service begins trusting propagated claims that were never intended to cross that boundary.
-
-This means continuous assurance cannot be limited to configuration compliance. It must evaluate whether the security objective still holds in the current architecture and threat environment.
-
-### Security debt accumulates in the exception layer
-
-Exceptions are necessary. Security controls interact with production, and production contains legacy systems, specialized workflows, regulatory constraints, safety requirements and time-sensitive business needs. The problem is not the existence of exceptions. The problem is treating them as administrative records rather than architectural changes.
-
-Every exception modifies the effective policy. A broad exemption for developers, a permanent bypass for a vendor, a service account excluded from rotation or a system removed from patch enforcement creates a new attack surface. If the organization does not model that surface, the documented control and the real control diverge.
-
-> **EXCEPTION PRINCIPLE**
->
-> **A permanent exception is not an exception. It is an undocumented policy decision with an unmeasured risk consequence.**
-
-## 6. Failure modes, degraded states and recovery
-
-Traditional control design often asks what the control should do when everything is healthy. Security engineering must also ask what the system does when dependencies fail, data becomes stale, policy cannot be retrieved or enforcement creates unacceptable business impact.
-
-### Fail-open and fail-closed are not binary design choices
-
-The familiar question - should the control fail open or fail closed? - is useful but incomplete. Real systems often need multiple degraded states based on transaction risk, identity assurance, resource sensitivity, dependency health and business criticality.
-
-An authorization service might allow low-risk read operations from cached policy while blocking privilege changes. An endpoint control might preserve previously approved software while preventing new executions. A data access gateway might restrict bulk export but allow limited operational queries. A detection pipeline might continue collecting raw events while enrichment is unavailable, preserving evidence for later processing.
-
-The mature question is therefore not simply whether a control should fail open or closed. It is:
-
-- Which security properties must remain true during dependency failure?
-
-- Which actions can continue safely under reduced confidence?
-
-- How is the degraded state signaled to operators and risk owners?
-
-- How long can the degraded state persist before business or security risk becomes unacceptable?
-
-- What evidence is retained for later investigation?
-
-- How is normal operation restored without creating a new bypass?
-
-<figure class="post-image post-image-wide">
-  <img
-    src="{{ '/assets/img/posts/security-control-operability/control-states-and-recovery.webp' | relative_url }}"
-    alt="Control states from normal through degraded and recovery, with examples of unsafe-open and failed-closed behavior."
-    width="1672" height="941"
-    loading="lazy"
-  >
-  <figcaption>Resilient controls preserve critical security properties during failure and restore normal operation without creating unmanaged bypasses.</figcaption>
-</figure>
-
-### Rollback is part of the security design
-
-Security teams sometimes treat rollback as a delivery concern rather than a control property. This creates a predictable outcome: high-impact security changes are delayed because engineering teams do not trust the recovery path, or emergency bypasses are created outside the design when problems occur.
-
-A safe rollback does not mean returning blindly to the previous vulnerable state. It may involve staged policies, feature flags, limited-scope enforcement, compensating monitoring, temporary segmentation or restricted operation. The objective is to preserve both business continuity and an explicit understanding of residual risk.
-
-## 7. Metrics that distinguish presence from effectiveness
-
-A control dashboard can be accurate and still produce the wrong executive conclusion. This usually happens when the metric describes deployment activity but is interpreted as evidence of risk reduction.
-
-| **Metric layer** | **Question** | **Example** |
-| --- | --- | --- |
-| **Deployment** | How much of the intended population has received the mechanism or policy? | Percentage of eligible endpoints with the agent installed. |
-| **Coverage** | How much of the relevant risk surface is actually subject to the control? | Percentage of privileged authentication paths requiring phishing-resistant MFA. |
-| **Health** | Is the control currently able to make and enforce decisions? | Percentage of agents reporting current policy and telemetry within the expected interval. |
-| **Policy integrity** | Does the configured logic preserve the intended security property? | Percentage of high-risk exception paths tested against the expected invariant. |
-| **Efficacy** | Does the control change the outcome of realistic threat scenarios? | Proportion of adversarial test cases prevented, detected or contained within the required window. |
-| **Friction** | What operational cost or bypass pressure does the control create? | Exception requests, user bypass attempts, deployment failures and support burden. |
-| **Recovery** | Can the organization restore the control after failure or change? | Time to detect degradation and return to the defined operating state. |
-| **Residual risk** | Which material scenarios remain possible despite the control? | Attack paths that remain viable after current coverage, exceptions and compensating controls. |
-
-
-<figure class="post-image post-image-wide">
-  <img
-    src="{{ '/assets/img/posts/security-control-operability/control-evidence-stack.webp' | relative_url }}"
-    alt="Six levels of control evidence from deployment through residual risk, with recovery and data freshness shown as context."
-    width="1672" height="941"
-    loading="lazy"
-  >
-  <figcaption>Deployment proves presence; risk-weighted coverage, integrity, efficacy and residual-risk analysis provide stronger evidence of actual security.</figcaption>
-</figure>
-
-The layers should not be collapsed. A control can have high deployment and low coverage, high coverage and poor health, strong health and weak policy integrity, or correct policy with low efficacy against the current threat scenario.
-
-This distinction matters to a CISO because investment decisions depend on understanding where the capability is failing. Buying additional licenses will not fix a policy model. Increasing staffing will not fix missing telemetry. Tightening enforcement may reduce bypass but create operational disruption if the deployment and rollback system is immature.
-
-### Good metrics expose uncertainty
-
-Security metrics should not only show a number. They should show the denominator, data freshness, excluded populations, exception scope and confidence in the measurement. A precise percentage calculated from incomplete inventory is not reliable assurance.
-
-A useful control report might state: "Phishing-resistant authentication covers 91 percent of privileged interactive access. The remaining nine percent includes two legacy administrative systems and four emergency accounts. Session replay resistance has not been validated across three SaaS applications, and device-bound enforcement is unavailable for one critical workflow."
-
-This statement is less comfortable than "MFA coverage: 98 percent," but it is far more useful for risk ownership and prioritization.
-
-## 8. Ownership, exceptions and the hidden operating model
-
-Most control failures are not purely technical. They occur because the operating model does not match the architecture of the control.
-
-A control can cross multiple organizational boundaries: identity manages policy, platform engineering manages deployment, infrastructure manages assets, security operations manages alerts, application teams manage exceptions, help desk handles user recovery and risk management approves residual exposure. Without explicit decision rights, each team can optimize its part while the end-to-end capability fails.
-
-### Ownership must include decision authority
-
-Naming a control owner is not enough if that owner cannot change policy, require remediation, reject exceptions, prioritize engineering work or escalate material risk. Accountability without authority creates reporting, not control.
-
-The effective owner should be able to answer:
-
-- What security outcome is this control responsible for?
-
-- Which systems and populations are in scope?
-
-- What dependencies can cause loss of effectiveness?
-
-- Who can approve an exception, and based on which risk information?
-
-- Which metrics indicate degradation?
-
-- What is the response when the control is unhealthy?
-
-- How is effectiveness validated independently?
-
-- What investment is required to close the remaining material gaps?
-
-### Exception governance is security architecture governance
-
-Exceptions should be designed with the same rigor as the primary control. At minimum, an exception should include scope, reason, risk scenario, business owner, technical owner, compensating control, telemetry, expiry, review trigger and rollback condition.
-
-The most important field is often missing: what new loss pathway becomes possible because the exception exists? Without that statement, an approval process can become an administrative ritual disconnected from risk.
-
-## 9. Validation: from assurance to adversarial evidence
-
-Security programs often validate controls through configuration review, policy attestation, audit sampling or vendor health dashboards. These methods provide useful evidence, but they do not establish that the control changes adversarial outcomes.
-
-Control validation should operate at several levels:
-
-### Design validation
-
-Does the architecture place the control at the correct decision and enforcement points? Are failure modes and bypasses represented in the threat model?
-
-### Configuration validation
-
-Does the deployed policy match the approved design? Are versions, dependencies and exceptions known?
-
-### Functional validation
-
-Does the control permit expected activity and block or detect defined negative cases?
-
-### Adversarial validation
-
-Can realistic attacker behavior bypass, evade or exploit assumptions in the control?
-
-### Operational validation
-
-Can teams detect degradation, investigate alerts, execute containment and recover the control within required time?
-
-### Regression validation
-
-Does the security property remain true after application changes, platform updates and policy modifications?
-
-### Red Team should test the control system, not only the target system
-
-A mature offensive assessment does more than prove compromise. It identifies which control was expected to change the attack path, whether the activity was observable, what prevented timely response, how exceptions affected the result and whether the recommended fix can be validated continuously.
-
-This reframes the output from a list of vulnerabilities to evidence about the organization's security capabilities. The most valuable conclusion may not be that an attacker reached a critical asset. It may be that an identity control protected initial access but failed at session recovery, that endpoint prevention worked but telemetry did not reach the SOC, or that a cloud guardrail blocked the direct path while a vendor integration created an equivalent authority path.
-
-> **ASSURANCE PRINCIPLE**
->
-> **A control should not be considered effective because it passed an audit or because no incident has exposed it yet. It should be considered effective when its security objective survives realistic challenge and its failure is visible, owned and recoverable.**
-
-## 10. The CISO control reality test
-
-A CISO does not need to inspect every technical configuration. But the executive team should be able to challenge whether critical controls are dependable systems rather than reported intentions.
-
-For each control that protects a material business capability, ask the following questions:
-
-1. What specific loss scenario is this control expected to reduce?
-
-2. What security property must remain true for the control to succeed?
-
-3. Where are the decision and enforcement points?
-
-4. What percentage of the relevant risk surface is covered - not merely licensed or enrolled?
-
-5. Which high-impact assets, identities or workflows remain outside the control?
-
-6. How does the organization know when the control is unhealthy, stale, bypassed or operating in a degraded state?
-
-7. Who owns the end-to-end capability and has authority to change policy or escalate risk?
-
-8. How many exceptions exist, what exposure do they create and when do they expire?
-
-9. What happens when the control or one of its dependencies fails?
-
-10. Can the control be rolled back or recovered without creating an unmanaged bypass?
-
-11. When was it last tested against realistic adversarial behavior?
-
-12. What did the last validation show about prevention, detection and response?
-
-13. Which metrics demonstrate effectiveness rather than deployment activity?
-
-14. What material residual risk remains after the current control state?
-
-15. What evidence would cause leadership to change investment, priority or risk acceptance?
-
-### A simple maturity interpretation
-
-| **Maturity** | **Meaning** |
-| --- | --- |
-| **Level 0 - Claimed** | The control is described in policy or architecture, but there is little evidence of implementation. |
-| **Level 1 - Deployed** | The mechanism exists in production, but coverage, health and exceptions are poorly understood. |
-| **Level 2 - Managed** | Ownership, deployment, monitoring and support processes exist; known gaps are tracked. |
-| **Level 3 - Validated** | The control is tested functionally and adversarially against defined threat scenarios. |
-| **Level 4 - Resilient** | Failure modes, degraded states, recovery and regression are engineered and measured. |
-| **Level 5 - Adaptive** | Threat intelligence, incidents, architecture changes and metrics continuously change the control design and investment decisions. |
-
-The objective is not to make every control Level 5. That would be economically irrational. The objective is to align maturity with business consequence, threat relevance and dependency. A control protecting a low-impact workflow may be adequately managed at Level 2. A control protecting identity infrastructure, payment authorization, patient safety or production continuity may require validated and resilient operation.
-
-## 11. A more demanding definition of security posture
-
-Security posture is often represented as the sum of tools, policies, certifications, vulnerabilities and projects. A more useful definition is the set of security properties the organization can maintain under normal operation, change, failure and adversarial pressure.
-
-This definition is more demanding because it prevents a program from claiming strength based solely on presence. It asks whether the organization can sustain the control across time, architecture changes, exceptions, incidents and business pressure.
-
-It also changes how security investments are discussed. The question becomes less about whether the organization needs another product and more about which part of the control system is failing:
-
-- The threat scenario may be poorly defined.
-
-- The policy may not protect the intended invariant.
-
-- The enforcement point may be bypassable.
-
-- Deployment may not reach the assets that matter.
-
-- Telemetry may be incomplete or too slow.
-
-- Ownership may be fragmented.
-
-- Exceptions may have become the dominant architecture.
-
-- Recovery may be too risky to test.
-
-- Metrics may report activity rather than outcome.
-
-- Validation may be limited to configuration and audit evidence.
-
-For the CISO, this creates a sharper risk conversation. A control is no longer accepted as a green box in an architecture diagram. It becomes a claim about how the organization will behave when a specific loss scenario begins to unfold. That claim requires evidence.
-
-For the engineer, it creates a broader design responsibility. Security is not complete when the rule is written or the feature is enabled. The work includes rollout, telemetry, support, failure, exception, recovery and measurement.
-
-For the offensive team, it creates a more valuable testing objective. The goal is not only to discover that an attack path exists, but to explain which control assumptions failed, whether the failure was visible and how the organization can prove the path remains closed after remediation.
-
-For risk leaders, it creates a more honest representation of residual exposure. Controls are not binary. Their value is conditional on coverage, health, policy integrity, operational capacity and the threat scenarios against which they have been validated.
-
-> **CLOSING PROPOSITION**
->
-> **The organization does not have a control because a policy says it should exist, a tool says it is enabled or a project says it was delivered. It has a control when the intended security property is continuously enforced, observable, owned, testable and recoverable in the systems that matter.**
-
-## Final thoughts
-
-The most uncomfortable control review is often the most useful one. It does not ask whether the organization has MFA, EDR, logging, patching, allowlisting or access governance. It asks which concrete loss scenarios those controls can change today, under current architecture and operating conditions, and what evidence supports that confidence.
-
-A CISO who asks this question may discover fewer controls than the program inventory suggests. That is not necessarily a failure. It is the beginning of a more credible security strategy - one that distinguishes intention from capability, configuration from operation and presence from effectiveness.
-
-Security controls should reduce uncertainty about how the organization will behave under pressure. When a control cannot be deployed consistently, observed continuously, maintained responsibly, challenged realistically or recovered safely, the uncertainty remains. The system may still be safer than before, but leadership should not confuse improvement with assurance.
-
-A security control becomes real when it survives the conditions that make security difficult: scale, change, failure, exceptions, adversaries and business trade-offs. Everything before that is a design promise.
+The next time a critical control is reported as healthy, ask its owner to describe one material scenario it is expected to change and the evidence that it does so today. If the answer exposes an unknown dependency, an untested exception or a recovery assumption, there is a concrete engineering problem to work on. That is a much better starting point for improving security posture than adding another green indicator to the dashboard.
