@@ -11,4 +11,3 @@ I write about application security, security engineering, and threat intelligenc
 - [When Authorization Decisions Outlive Permissions](https://innershell-labs.github.io/2026/04/12/when-authorization-decisions-outlive-permissions.html) looks at why revoking access can take longer than expected and how to test when the change actually takes effect.
 - [Chile / South America Threat Landscape 2025–2026](https://innershell-labs.github.io/2026/09/21/Chile-South-America-Threat-Landscape-2025-2026.html) examines ransomware and the market for compromised access in the region, with particular attention to which incidents can be corroborated.
 
-This repository contains the source for the site. See the [development and publishing guide](docs/development.md) for setup and publishing.
